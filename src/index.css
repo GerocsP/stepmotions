@@ -116,9 +116,44 @@ code {
   background: white;
 }
 
+body {
+  margin: 0;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;
+  gap: 32px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 26px clamp(24px, 6vw, 80px);
+  background: linear-gradient(180deg, rgba(18, 24, 23, 0.04), rgba(18, 24, 23, 0.01));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  backdrop-filter: blur(2px) saturate(110%);
+  -webkit-backdrop-filter: blur(2px) saturate(110%);
+}
+
+.header a {
+  color: white;
+  text-decoration: none;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+  transition: opacity 260ms ease;
+}
+
+.header a:hover {
+  opacity: 0.72;
+}
+
 .home-header {
-  height: 50vh;
-  min-height: 500px;
+  height: 100vh;
+  min-height: 100vh;
+  height: 100svh;
+  min-height: 100svh;
   position: relative;
   overflow: hidden;
 }
