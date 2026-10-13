@@ -28,7 +28,7 @@ function Home() {
         {/* rest of your homepage */}
 
         <h1>Kik vagyunk mi?</h1>
-        <p>Ide mehet az eddigi bemutatkozás.</p>
+        <p>A Stepmotions csapata számára az ügyfél elégedettsége a legfontosabb. Éppen ezért úgy dolgozunk, hogy a kliens észre se vegye a munkafolyamatot. A megállapodást követően napokon belül leszállítjuk a megrendelt videót, amely a legmagasabb szakmai kritériumoknak felel meg.</p>
 
         <h1>Mivel foglalkozunk?</h1>
         <p>Ide mehet a szolgáltatások bemutatása.</p>
