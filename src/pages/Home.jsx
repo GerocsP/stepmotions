@@ -16,8 +16,8 @@ function Home() {
         />
 
         <div className="header-content">
-          <h1>Hi, I'm Eszter!</h1>
-          <p>Welcome to my little creative hub ✷</p>
+          <h1>Step motions logó</h1>
+          <p>Professzionális videó- és képgyártás</p>
 
           <img src="/picture.png" alt="" />
         </div>
@@ -26,6 +26,22 @@ function Home() {
 
       <section className="home-content">
         {/* rest of your homepage */}
+
+        <h1>Kik vagyunk mi?</h1>
+        <p>Ide mehet az eddigi bemutatkozás.</p>
+
+        <h1>Mivel foglalkozunk?</h1>
+        <p>Ide mehet a szolgáltatások bemutatása.</p>
+
+        <h1>Kiemelt munkáink</h1>
+        <p>Itt valahogy bemutatni a videókat és a képeket, esetleg külön fülön?</p>
+
+        <h1>Partnereink</h1>
+        <p>Ide mehetnek a partnerek logói, kiemelve a "kedvenceket".</p>
+
+        <h1>Dolgozzunk együtt!</h1>
+        <p>Ide mehetnek az elérhetőségek.</p>
+
       </section>
 
     </main>

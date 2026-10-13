@@ -2,7 +2,8 @@ function Contact(){
 
     return(
       <div className="contactsPage">
-              </div>
+        <p>Itt akarok egy kitölthető formot is, ahol direktben le tudják írni a gondolataikat a leendő ügyfelek.</p>
+      </div>
     )
 }
 
