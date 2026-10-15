@@ -23,11 +23,11 @@ function Contact() {
         }
       )
 
-      setStatus('Message sent successfully! 💌')
+      setStatus('Üzenet sikeresen elküldve!')
       formRef.current.reset()
     } catch (error) {
       console.error(error)
-      setStatus('Could not send your message. Please try again.')
+      setStatus('Az üzenet elküldése sikertelen volt, kérlek próbáld újra.')
     } finally {
       setSending(false)
     }
@@ -37,6 +37,7 @@ function Contact() {
     <section className="contact-page">
       <h1>Dolgozzunk együtt!</h1>
 
+      <p>TODO: emailjs megcsinálni</p>
       <p>Írj nekem az alábbi sablon segítségével, vagy keress bátran a lenti elérhetőeégeim valamelyikén.</p>
 
       <form
@@ -121,7 +122,7 @@ function Contact() {
             id="message"
             name="message"
             rows="6"
-            placeholder="Itt vázolhatod fel, hogy milyen videót/fotót álmodtál fel, mik az elképzeléseid. Minél több információ, annál jobb!"
+            placeholder="Itt vázolhatod fel, hogy milyen videót/fotót álmodtál meg, mik az elképzeléseid. Minél több információ, annál jobb!"
             required
           />
         </div>
@@ -132,6 +133,13 @@ function Contact() {
 
         {status && <p role="status">{status}</p>}
       </form>
+
+      <p>További elérhetősegeim:</p>
+      <p>Telefon: +36 70 123 4567</p>
+      <p>Email: you@example.com</p>
+      <p>Facebook: https://facebook.com/yourpage</p>
+      <p>Linkedin: https://linkedin.com/in/yourprofile</p>
+
     </section>
   )
 }
