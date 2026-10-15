@@ -139,6 +139,10 @@ body {
   -webkit-backdrop-filter: blur(2px) saturate(110%);
 }
 
+.header.page-header {
+  position: relative;
+}
+
 .header a {
   color: white;
   text-decoration: none;

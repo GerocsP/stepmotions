@@ -17,10 +17,12 @@ function App() {
 }
 
 function Website() {
+  const location = useLocation()
+
   return (
     <div className="website">
 
-      <header className="header">
+      <header className={`header ${location.pathname === '/' ? '' : 'page-header'}`}>
         <Link to="/">Kezdőlap</Link>
         <Link to="/about">Rólam</Link>
         <Link to="/references">Munkáim</Link>
