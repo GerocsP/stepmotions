@@ -113,12 +113,12 @@ code {
 
 .home {
   min-height: 100vh;
-  background: white;
 }
 
 body {
   margin: 0;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Elms Sans', sans-serif;
+  background: #dfe2e4;
 }
 
 .header {
@@ -186,8 +186,76 @@ body {
   justify-content: center;
 }
 
+
+.header-svg {
+  width: 40%;
+  height: auto;
+  transform-origin: center;
+  animation: growIn 1.5s ease-out forwards;
+}
+
+@keyframes growIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+.header-content p {
+  font-size: clamp(24px, 3vw, 48px);
+  color: white;
+  text-align: center;
+  margin: 0;
+}
+
+.wave-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.wave-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.wave-heading span {
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: center center;
+  animation: letterGrow 1s ease-out forwards;
+}
+
+@keyframes letterGrow {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-heading span {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .home-content {
   min-height: 50vh;
-  background: white;
   padding: 80px 10%;
 }
