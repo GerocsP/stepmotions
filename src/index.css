@@ -260,6 +260,45 @@ body {
   padding: 80px 10%;
 }
 
+.back-to-top {
+  position: fixed;
+  right: clamp(16px, 4vw, 40px);
+  bottom: clamp(16px, 4vw, 40px);
+  z-index: 20;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #396859;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(25, 44, 38, 0.25);
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+  background: #2b5145;
+}
+
+.back-to-top:focus-visible {
+  outline: 3px solid rgba(57, 104, 89, 0.45);
+  outline-offset: 3px;
+}
+
+.back-to-top svg {
+  width: 24px;
+  height: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: none;
+  }
+}
+
 .contact-page {
   width: min(1100px, 100%);
   box-sizing: border-box;
