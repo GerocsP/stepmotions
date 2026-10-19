@@ -150,6 +150,10 @@ body {
   transition: opacity 260ms ease;
 }
 
+.header.page-header a {
+  color: #2b5145;
+}
+
 .header a:hover {
   opacity: 0.72;
 }
