@@ -121,6 +121,81 @@ body {
   background: #b7c9cdb8;
 }
 
+.website {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.website > .home,
+.website > .aboutPage,
+.website > .referencesPage,
+.website > .contact-page {
+  flex: 1 0 auto;
+}
+
+.footerPage {
+  margin-top: auto;
+  padding: 20px clamp(20px, 6vw, 80px);
+  border-top: 1px solid rgba(43, 81, 69, 0.14);
+  background: rgba(242, 246, 244, 0.72);
+  color: #2b5145;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.aboutPage {
+  width: min(1100px, 100%);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 88px) clamp(20px, 6vw, 80px);
+  color: #26302e;
+}
+
+.aboutPage h1 {
+  margin: 0 0 32px;
+  color: #26302e;
+  font-size: clamp(36px, 5vw, 56px);
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  align-items: stretch;
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.about-copy,
+.about-photo {
+  padding: 0;
+}
+
+.about-copy {
+  display: grid;
+  align-content: start;
+  color: #56615e;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.about-photo {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+}
+
+.about-photo img {
+  display: block;
+  width: 100%;
+  min-height: 280px;
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(38, 48, 46, 0.18);
+  object-fit: cover;
+  object-position: center;
+}
+
 .header {
   position: absolute;
   top: 0;
@@ -498,6 +573,10 @@ body {
 
 @media (max-width: 720px) {
   .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-layout {
     grid-template-columns: 1fr;
   }
 }
