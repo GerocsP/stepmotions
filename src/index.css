@@ -259,3 +259,203 @@ body {
   min-height: 50vh;
   padding: 80px 10%;
 }
+
+.contact-page {
+  width: min(1100px, 100%);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 88px) clamp(20px, 6vw, 80px);
+  color: #26302e;
+}
+
+.contact-page h1 {
+  margin: 0 0 16px;
+  color: #26302e;
+  font-size: clamp(36px, 5vw, 56px);
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+
+.contact-intro {
+  max-width: 620px;
+  margin: 0 auto 40px;
+  color: #56615e;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.8fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.contact-form,
+.contact-details {
+  padding: clamp(24px, 4vw, 40px);
+  border: 1px solid rgba(38, 48, 46, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 16px 40px rgba(38, 48, 46, 0.08);
+}
+
+.contact-form {
+  display: grid;
+  gap: 22px;
+}
+
+.form-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form-field label,
+.service-field legend {
+  color: #26302e;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.contact-form input:not([type='radio']),
+.contact-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #cbd2cf;
+  border-radius: 8px;
+  background: #fff;
+  color: #26302e;
+  font: inherit;
+}
+
+.contact-form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible,
+.contact-form button:focus-visible,
+.contact-details a:focus-visible {
+  outline: 3px solid rgba(57, 104, 89, 0.35);
+  outline-offset: 2px;
+}
+
+.service-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.service-field legend {
+  margin-bottom: 10px;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid #d5dcda;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.radio-option input {
+  accent-color: #396859;
+}
+
+.contact-form button {
+  justify-self: start;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #396859;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.contact-form button:hover:not(:disabled) {
+  background: #2b5145;
+}
+
+.contact-form button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.form-status {
+  margin: 0;
+  color: #396859;
+  line-height: 1.5;
+}
+
+.contact-details h2 {
+  margin: 0 0 12px;
+  color: #26302e;
+  font-size: 24px;
+}
+
+.contact-details > p {
+  margin: 0 0 24px;
+  color: #56615e;
+  line-height: 1.6;
+}
+
+.contact-details ul {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-details li {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.contact-details li span {
+  color: #6e7975;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.contact-details a {
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: #396859;
+  text-decoration: none;
+}
+
+.contact-details a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form button {
+    transition: none;
+  }
+}
