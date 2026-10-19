@@ -118,7 +118,7 @@ code {
 body {
   margin: 0;
   font-family: 'Elms Sans', sans-serif;
-  background: #dfe2e4;
+  background: #b7c9cdb8;
 }
 
 .header {
@@ -141,17 +141,22 @@ body {
 
 .header.page-header {
   position: relative;
+  background: #b7c9cdb8;
+  border-bottom-color: rgba(43, 81, 69, 0.12);
+  box-shadow: 0 4px 18px rgba(28, 48, 41, 0.08);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
 }
 
 .header a {
-  color: white;
+  color: #fbfbfb;
   text-decoration: none;
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
   transition: opacity 260ms ease;
 }
 
 .header.page-header a {
-  color: #2b5145;
+  color: #fbfbfb;
 }
 
 .header a:hover {
