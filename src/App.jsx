@@ -17,10 +17,35 @@ function App() {
 }
 
 function Website() {
+  const location = useLocation()
+  const [showBackToTop, setShowBackToTop] = useState(false)
+
+  useEffect(() => {
+    const updateVisibility = () => {
+      setShowBackToTop(window.scrollY > 400)
+    }
+
+    updateVisibility()
+    window.addEventListener('scroll', updateVisibility, { passive: true })
+
+    return () => window.removeEventListener('scroll', updateVisibility)
+  }, [])
+
+  const scrollToTop = () => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'instant' : 'smooth',
+    })
+  }
+
   return (
     <div className="website">
 
-      <header className="header">
+      <header className={`header ${location.pathname === '/' ? '' : 'page-header'}`}>
         <Link to="/">Kezdőlap</Link>
         <Link to="/about">Rólam</Link>
         <Link to="/references">Munkáim</Link>
@@ -36,6 +61,26 @@ function Website() {
 
       <Footer />
 
+      {showBackToTop && (
+        <button
+          className="back-to-top"
+          type="button"
+          aria-label="Vissza az oldal tetejére"
+          onClick={scrollToTop}
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m18 15-6-6-6 6" />
+          </svg>
+        </button>
+      )}
     </div>
   )
 }
