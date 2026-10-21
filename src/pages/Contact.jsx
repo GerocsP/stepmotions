@@ -35,10 +35,7 @@ function Contact() {
   return (
     <section className="contact-page">
       <h1>Dolgozzunk együtt!</h1>
-      <p className="contact-intro">
-        Írj nekem az alábbi űrlap segítségével, vagy keress bátran az
-        elérhetőségeim valamelyikén.
-      </p>
+      <h2 className="contact-intro">Írj nekem az alábbi űrlap segítségével, vagy keress bátran az elérhetőségeim valamelyikén.</h2>
 
       <div className="contact-layout">
         <form
@@ -52,7 +49,7 @@ function Contact() {
               id="from_name"
               name="from_name"
               type="text"
-              placeholder="Your name"
+              placeholder="Gerőcs Péter"
               autoComplete="name"
               required
             />
@@ -64,7 +61,7 @@ function Contact() {
               id="reply_to"
               name="reply_to"
               type="email"
-              placeholder="you@example.com"
+              placeholder="email@pelda.com"
               autoComplete="email"
               required
             />
@@ -107,7 +104,7 @@ function Contact() {
           </fieldset>
 
           <div className="form-field">
-            <label htmlFor="message">Elképzelés *</label>
+            <label htmlFor="message">Elképzelés: *</label>
             <textarea
               id="message"
               name="message"
@@ -116,6 +113,8 @@ function Contact() {
               required
             />
           </div>
+
+          <p>A válasszal hamar jelentkezni fogok, részletes igényleírás mellett akár már közvetlen ajánlattal is.</p>
 
           <button type="submit" disabled={sending}>
             {sending ? 'Sending...' : 'Ajánlatkérés elküldése'}
@@ -130,19 +129,19 @@ function Contact() {
           <ul>
             <li>
               <span>Telefon</span>
-              <a href="tel:+36701234567">+36 70 123 4567</a>
+              <a href="tel:+36203368062">+36 (20) 336 8062</a>
             </li>
             <li>
               <span>Email</span>
-              <a href="mailto:you@example.com">you@example.com</a>
+              <a href="mailto:petergerocs@stepmotions.hu">petergerocs@stepmotions.hu</a>
             </li>
             <li>
               <span>Facebook</span>
-              <a href="https://facebook.com/yourpage">facebook.com/yourpage</a>
+              <a href="https://www.facebook.com/stepmotions">facebook.com/stepmotions</a>
             </li>
             <li>
               <span>LinkedIn</span>
-              <a href="https://linkedin.com/in/yourprofile">linkedin.com/in/yourprofile</a>
+              <a href="https://www.linkedin.com/in/petergerocs">linkedin.com/in/petergerocs</a>
             </li>
           </ul>
         </aside>
