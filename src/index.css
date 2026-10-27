@@ -604,12 +604,6 @@ body {
   margin: 10px 12px;
 }
 
-@media (max-width: 700px) {
-  .references-gallery {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 600px) {
   .referencesPage {
     padding: 36px 18px 56px;
@@ -642,6 +636,10 @@ body {
   }
 
   .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .references-gallery {
     grid-template-columns: 1fr;
   }
 }
