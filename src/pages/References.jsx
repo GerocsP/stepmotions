@@ -1,6 +1,4 @@
 import { useState } from 'react'
-import behindTheCamera from '../assets/GerocsPeter_rolamfoto.jpg'
-import showreel from '../assets/home-header.mp4'
 
 const filters = [
   { label: 'Összes munka', value: 'all' },
@@ -8,16 +6,41 @@ const filters = [
   { label: 'Fotók', value: 'photo' },
 ]
 
-const projects = [
-  {
-    id: 'showreel',
-    category: 'video',
-  },
-  {
-    id: 'behind-the-camera',
-    category: 'photo',
-  },
-]
+const videos = Object.entries(
+  import.meta.glob('../assets/ref_videos/**/*.{mp4,webm,ogg,ogv,mov,m4v}', {
+    eager: true,
+    query: '?url',
+    import: 'default',
+  })
+).map(([path, src]) => ({
+  id: path,
+  src,
+  category: 'video',
+  title: getMediaTitle(path),
+}))
+
+const photos = Object.entries(
+  import.meta.glob('../assets/ref_pictures/**/*.{jpg,jpeg,png,webp,avif}', {
+    eager: true,
+    query: '?url',
+    import: 'default',
+  })
+).map(([path, src]) => ({
+  id: path,
+  src,
+  category: 'photo',
+  title: getMediaTitle(path),
+}))
+
+const projects = [...videos, ...photos]
+
+function getMediaTitle(path) {
+  return path
+    .split('/')
+    .pop()
+    .replace(/\.[^.]+$/, '')
+    .replace(/[-_]/g, ' ')
+}
 
 function References() {
   const [activeFilter, setActiveFilter] = useState('all')
@@ -63,19 +86,15 @@ function References() {
             <div className="gallery-media">
               {project.category === 'video' ? (
                 <video
-                  src={showreel}
+                  src={project.src}
                   controls
                   muted
                   playsInline
                   preload="metadata"
-                  aria-label="Stepmotions videó"
+                  aria-label={project.title}
                 />
               ) : (
-                <img
-                  src={behindTheCamera}
-                  alt="Gerőcs Péter, a Stepmotions alapítója"
-                  loading="lazy"
-                />
+                <img src={project.src} alt={project.title} loading="lazy" />
               )}
             </div>
             {project.category === 'video' ? (
