@@ -32,7 +32,13 @@ const photos = Object.entries(
   title: getMediaTitle(path),
 }))
 
-const projects = [...videos, ...photos]
+const projects = []
+const mediaCount = Math.max(photos.length, videos.length)
+
+for (let index = 0; index < mediaCount; index += 1) {
+  if (photos[index]) projects.push(photos[index])
+  if (videos[index]) projects.push(videos[index])
+}
 
 function getMediaTitle(path) {
   return path
