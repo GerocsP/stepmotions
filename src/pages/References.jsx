@@ -6,6 +6,12 @@ const filters = [
   { label: 'Fotók', value: 'photo' },
 ]
 
+const photoFilters = [
+  { label: 'Összes fotó', value: 'all' },
+  { label: 'Kitten', value: 'kitten' },
+  { label: 'Dog', value: 'dog' },
+]
+
 const videos = [
   {
     id: 'showreel',
@@ -121,6 +127,11 @@ const photos = Object.entries(
   id: path,
   src,
   category: 'photo',
+  photoCategory: path.endsWith('/1.jpg')
+    ? 'kitten'
+    : path.endsWith('/3.jpg')
+      ? 'dog'
+      : null,
   title: getMediaTitle(path),
 }))
 
@@ -142,9 +153,14 @@ function getMediaTitle(path) {
 
 function References() {
   const [activeFilter, setActiveFilter] = useState('all')
+  const [activePhotoFilter, setActivePhotoFilter] = useState('all')
   const [playingVideo, setPlayingVideo] = useState(null)
   const visibleProjects = projects.filter(
-    (project) => activeFilter === 'all' || project.category === activeFilter
+    (project) =>
+      (activeFilter === 'all' || project.category === activeFilter) &&
+      (activeFilter !== 'photo' ||
+        activePhotoFilter === 'all' ||
+        project.photoCategory === activePhotoFilter)
   )
 
   return (
@@ -165,12 +181,34 @@ function References() {
             className="gallery-filter"
             type="button"
             aria-pressed={activeFilter === filter.value}
-            onClick={() => setActiveFilter(filter.value)}
+            onClick={() => {
+              setActiveFilter(filter.value)
+              setActivePhotoFilter('all')
+            }}
           >
             {filter.label}
           </button>
         ))}
       </nav>
+
+      {activeFilter === 'photo' && (
+        <nav
+          className="gallery-filters gallery-photo-filters"
+          aria-label="Fotók kategóriái"
+        >
+          {photoFilters.map((filter) => (
+            <button
+              key={filter.value}
+              className="gallery-filter"
+              type="button"
+              aria-pressed={activePhotoFilter === filter.value}
+              onClick={() => setActivePhotoFilter(filter.value)}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </nav>
+      )}
 
       <section
         className="references-gallery"
@@ -230,6 +268,13 @@ function References() {
             )}
           </article>
         ))}
+        {activeFilter === 'photo' &&
+          activePhotoFilter !== 'all' &&
+          visibleProjects.length === 0 && (
+            <p className="gallery-empty">
+              Ehhez a kategóriához még nincs feltöltött fotó.
+            </p>
+          )}
       </section>
     </main>
   )
