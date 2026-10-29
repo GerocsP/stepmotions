@@ -6,18 +6,110 @@ const filters = [
   { label: 'Fotók', value: 'photo' },
 ]
 
-const videos = Object.entries(
-  import.meta.glob('../assets/ref_videos/**/*.{mp4,webm,ogg,ogv,mov,m4v}', {
-    eager: true,
-    query: '?url',
-    import: 'default',
-  })
-).map(([path, src]) => ({
-  id: path,
-  src,
-  category: 'video',
-  title: getMediaTitle(path),
-}))
+const videos = [
+  {
+    id: 'showreel',
+    src: 'https://www.youtube.com/embed/LJezvlKljZA',
+    category: 'video',
+    title: 'Showreel',
+  },
+  {
+    id: 'rendezveny',
+    src: 'https://www.youtube.com/embed/xaRpd61jutU',
+    category: 'video',
+    title: 'Rendezvény',
+  },
+  {
+    id: 'vallalkozas',
+    src: 'https://www.youtube.com/embed/cc65QtvYuL8',
+    category: 'video',
+    title: 'Vállalkozás',
+  },
+  {
+    id: 'bemutato',
+    src: 'https://www.youtube.com/embed/224j3q4tr2s',
+    category: 'video',
+    title: 'Bemutató',
+  },
+  {
+    id: 'werkfilm',
+    src: 'https://www.youtube.com/embed/arHlYnKC_Wg',
+    category: 'video',
+    title: 'Werkfilm',
+  },
+  {
+    id: 'sport',
+    src: 'https://www.youtube.com/embed/OfX--SSsJpw',
+    category: 'video',
+    title: 'Sport',
+  },
+  {
+    id: 'riport',
+    src: 'https://www.youtube.com/embed/933UBmZRF-E',
+    category: 'video',
+    title: 'Riport',
+  },
+  {
+    id: 'reklam-1',
+    src: 'https://www.youtube.com/embed/8l1dZaEa3XA',
+    category: 'video',
+    title: 'Reklám',
+  },
+  {
+    id: 'reklam-2',
+    src: 'https://www.youtube.com/embed/C0OEapeWfiQ',
+    category: 'video',
+    title: 'Reklám',
+  },
+  {
+    id: 'fesztival-1',
+    src: 'https://www.youtube.com/embed/oi39WDYbS_k',
+    category: 'video',
+    title: 'Fesztivál',
+  },
+  {
+    id: 'fesztival-2',
+    src: 'https://www.youtube.com/embed/2zgXFMaVOX4',
+    category: 'video',
+    title: 'Fezstivál',
+  },
+  {
+    id: 'konferencia',
+    src: 'https://www.youtube.com/embed/bAmjYgm4c20',
+    category: 'video',
+    title: 'Konferencia',
+  },
+  {
+    id: 'workshop',
+    src: 'https://www.youtube.com/embed/WF3h6l0wCwI',
+    category: 'video',
+    title: 'Workshop',
+  },
+  {
+    id: 'kreativ-1',
+    src: 'https://www.youtube.com/embed/LvmzeukExfE',
+    category: 'video',
+    title: 'Kreatív',
+  },
+  {
+    id: 'kreativ-2',
+    src: 'https://www.youtube.com/embed/7nPTXzRuIa4',
+    category: 'video',
+    title: 'Kreatív',
+  },
+  {
+    id: 'kreativ-3',
+    src: 'https://www.youtube.com/embed/uTeOwoyMcuw',
+    category: 'video',
+    title: 'Kreatív',
+  },
+  {
+    id: 'kreativ-4',
+    src: 'https://www.youtube.com/embed/9Kmhoc7gLlY',
+    category: 'video',
+    title: 'Kreatív',
+  },
+]
 
 const photos = Object.entries(
   import.meta.glob('../assets/ref_pictures/**/*.{jpg,jpeg,png,webp,avif}', {
@@ -50,6 +142,7 @@ function getMediaTitle(path) {
 
 function References() {
   const [activeFilter, setActiveFilter] = useState('all')
+  const [playingVideo, setPlayingVideo] = useState(null)
   const visibleProjects = projects.filter(
     (project) => activeFilter === 'all' || project.category === activeFilter
   )
@@ -91,22 +184,45 @@ function References() {
           >
             <div className="gallery-media">
               {project.category === 'video' ? (
-                <video
-                  src={project.src}
-                  controls
-                  muted
-                  playsInline
-                  preload="metadata"
-                  aria-label={project.title}
-                />
+                playingVideo === project.id ? (
+                  <iframe
+                    src={`${project.src}?autoplay=1`}
+                    title={project.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                ) : (
+                  <button
+                    className="gallery-video-preview"
+                    type="button"
+                    onClick={() => setPlayingVideo(project.id)}
+                    aria-label={`Videó lejátszása: ${project.title}`}
+                  >
+                    <img
+                      src={`https://img.youtube.com/vi/${project.src.split('/').pop()}/hqdefault.jpg`}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="gallery-video-play" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" focusable="false">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </span>
+                  </button>
+                )
               ) : (
                 <img src={project.src} alt={project.title} loading="lazy" />
               )}
             </div>
             {project.category === 'video' ? (
-              <span className="gallery-category gallery-category--below">
-                Videó
-              </span>
+              <>
+                <h2 className="gallery-title">{project.title}</h2>
+                <span className="gallery-category gallery-category--below">
+                  Videó
+                </span>
+              </>
             ) : (
               <span className="gallery-category gallery-category--below">
                 Fotó

@@ -571,6 +571,19 @@ body {
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.78);
   box-shadow: 0 16px 40px rgba(38, 48, 46, 0.08);
+  animation: gallery-card-enter 280ms ease both;
+}
+
+@keyframes gallery-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .gallery-media {
@@ -584,16 +597,80 @@ body {
   aspect-ratio: 16 / 10;
 }
 
-.gallery-media video,
-.gallery-media img {
+.gallery-media iframe,
+.gallery-media img,
+.gallery-video-preview {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.gallery-media iframe {
+  border: 0;
+  background: #171d1b;
+}
+
+.gallery-media img {
   object-fit: cover;
 }
 
-.gallery-media video {
+.gallery-video-preview {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  cursor: pointer;
   background: #171d1b;
+}
+
+.gallery-video-preview img {
+  transition: transform 220ms ease;
+}
+
+.gallery-video-preview:hover img,
+.gallery-video-preview:focus-visible img {
+  transform: scale(1.035);
+}
+
+.gallery-video-preview:focus-visible {
+  outline: 3px solid #396859;
+  outline-offset: -3px;
+}
+
+.gallery-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(23, 29, 27, 0.78);
+  color: #fff;
+  transform: translate(-50%, -50%);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.gallery-video-play svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.gallery-video-preview:hover .gallery-video-play,
+.gallery-video-preview:focus-visible .gallery-video-play {
+  background: #396859;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.gallery-title {
+  margin: 0;
+  padding: 12px 14px 14px;
+  color: #26302e;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .gallery-category {
@@ -639,8 +716,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gallery-filter {
+  .gallery-filter,
+  .gallery-card,
+  .gallery-video-preview img,
+  .gallery-video-play {
     transition: none;
+    animation: none;
   }
 }
 
