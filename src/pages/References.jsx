@@ -8,8 +8,10 @@ const filters = [
 
 const photoFilters = [
   { label: 'Összes fotó', value: 'all' },
-  { label: 'Kitten', value: 'kitten' },
-  { label: 'Dog', value: 'dog' },
+  { label: 'Tárgyak', value: 'tartgyfoto' },
+  { label: 'Ételek', value: 'targyfoto' },
+  { label: 'Portrék', value: 'portrefoto' },
+  { label: 'Események', value: 'esemenyfoto' },
 ]
 
 const videos = [
@@ -128,10 +130,14 @@ const photos = Object.entries(
   src,
   category: 'photo',
   photoCategory: path.endsWith('/1.jpg')
-    ? 'kitten'
+    ? 'targyfoto'
     : path.endsWith('/3.jpg')
-      ? 'dog'
-      : null,
+      ? 'etelfoto'
+    : path.endsWith('/2.jpg')
+      ? 'portrefoto'
+    : path.endsWith('/3.jpg')
+      ? 'esemenyfoto'
+    : null,
   title: getMediaTitle(path),
 }))
 
@@ -167,10 +173,9 @@ function References() {
     <main className="referencesPage">
       <header className="references-heading">
         <p className="references-eyebrow">Stepmotions · Válogatás</p>
-        <h1>Munkáink</h1>
+        <h1>Munkáim</h1>
         <p className="references-intro">
-          Videók és fotók egy helyen. Válassz kategóriát, vagy nézd meg az
-          összes munkát.
+          Tekintsd meg munkáimat, tetszés szerint szűrj rá a számodra releváns kategóriáa!
         </p>
       </header>
 
