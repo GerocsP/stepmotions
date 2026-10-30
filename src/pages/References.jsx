@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
 const filters = [
   { label: 'Összes munka', value: 'all' },
@@ -161,6 +161,10 @@ function References() {
   const [activeFilter, setActiveFilter] = useState('all')
   const [activePhotoFilter, setActivePhotoFilter] = useState('all')
   const [playingVideo, setPlayingVideo] = useState(null)
+  const galleryRef = useRef(null)
+  const cardPositions = useRef(new Map())
+  const isFoodFilter =
+    activeFilter === 'photo' && activePhotoFilter === 'etelfoto'
   const visibleProjects = projects.filter(
     (project) =>
       (activeFilter === 'all' || project.category === activeFilter) &&
@@ -168,6 +172,40 @@ function References() {
         activePhotoFilter === 'all' ||
         project.photoCategory === activePhotoFilter)
   )
+
+  useLayoutEffect(() => {
+    const cards = galleryRef.current?.querySelectorAll('[data-gallery-id]')
+    if (!cards) return
+
+    const nextPositions = new Map()
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+
+    cards.forEach((card) => {
+      const { x, y } = card.getBoundingClientRect()
+      const previousPosition = cardPositions.current.get(card.dataset.galleryId)
+
+      if (previousPosition && !reduceMotion && typeof card.animate === 'function') {
+        const deltaX = previousPosition.x - x
+        const deltaY = previousPosition.y - y
+
+        if (deltaX || deltaY) {
+          card.animate(
+            [
+              { transform: `translate(${deltaX}px, ${deltaY}px)` },
+              { transform: 'translate(0, 0)' },
+            ],
+            { duration: 280, easing: 'ease-out' }
+          )
+        }
+      }
+
+      nextPositions.set(card.dataset.galleryId, { x, y })
+    })
+
+    cardPositions.current = nextPositions
+  }, [activeFilter, activePhotoFilter])
 
   return (
     <main className="referencesPage">
@@ -216,7 +254,8 @@ function References() {
       )}
 
       <section
-        className="references-gallery"
+        ref={galleryRef}
+        className={`references-gallery${isFoodFilter ? ' references-gallery--food' : ''}`}
         aria-label="Munkák galériája"
         aria-live="polite"
       >
@@ -224,6 +263,7 @@ function References() {
           <article
             className={`gallery-card gallery-card--${project.category}`}
             key={project.id}
+            data-gallery-id={project.id}
           >
             <div className="gallery-media">
               {project.category === 'video' ? (
