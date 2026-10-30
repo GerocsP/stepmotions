@@ -129,13 +129,13 @@ const photos = Object.entries(
   id: path,
   src,
   category: 'photo',
-  photoCategory: path.endsWith('/1.jpg')
+  photoCategory: path.endsWith('/tárgy1.jpg', '/tárgy2.jpg', '/tárgy3.jpg')
     ? 'targyfoto'
-    : path.endsWith('/3.jpg')
+    : path.endsWith('/kaja1.jpg', '/kaja2.jpg')
       ? 'etelfoto'
-    : path.endsWith('/2.jpg')
+    : path.endsWith('/portré1.jpg', '/portré2.jpg', '/portré3.jpg', '/portré4.jpg', '/portré5.jpg')
       ? 'portrefoto'
-    : path.endsWith('/3.jpg')
+    : path.endsWith('/esemény1.jpg', '/esemény2.jpg', '/esemény3.jpg', '/esemény4.jpg', '/esemény5.jpg', '/esemény6.jpg')
       ? 'esemenyfoto'
     : null,
   title: getMediaTitle(path),
