@@ -1,4 +1,5 @@
 
+import { useEffect, useRef } from 'react'
 import headerVideo from '../assets/home-header.mp4'
 import headerTitle from '../assets/logo_transp_white.svg'
 
@@ -42,6 +43,33 @@ const partnerLogos = Object.entries(
 
 function Home() {
   const subtitle = 'Professzionális videó- és képgyártás'
+  const homeContentRef = useRef(null)
+
+  useEffect(() => {
+    const headings = homeContentRef.current?.querySelectorAll('h1')
+    if (!headings) return
+
+    if (typeof IntersectionObserver === 'undefined') {
+      headings.forEach((heading) => heading.classList.add('is-visible'))
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.35 }
+    )
+
+    headings.forEach((heading) => observer.observe(heading))
+
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <main className="home">
@@ -78,7 +106,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="home-content">
+      <section className="home-content" ref={homeContentRef}>
         <h1>Kik vagyunk mi?</h1>
         <p>A Stepmotions létrejötte óta számomra az ügyfél elégedettsége a legfontosabb. Éppen ezért úgy dolgozom, hogy a kliens észre se vagy a
           munkafolyamatot. A megállapodást követően napokon belül leszállítom a megrendelt végterméket, amely a legmagasabb szakmai kritériumoknak felel meg.
@@ -111,7 +139,34 @@ function Home() {
         </ul>
 
         <h1>Dolgozzunk együtt!</h1>
-        <p>Ide mehetnek az elérhetőségek.</p>
+        <div className="home-contact-links">
+          <a className="home-contact-card" href="tel:+36203368062">
+            <span className="home-contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <span className="home-contact-copy">
+              <span className="home-contact-label">Telefon</span>
+              <span className="home-contact-value">+36 (20) 336 8062</span>
+            </span>
+          </a>
+          <a
+            className="home-contact-card"
+            href="mailto:petergerocs@stepmotions.hu"
+          >
+            <span className="home-contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+            </span>
+            <span className="home-contact-copy">
+              <span className="home-contact-label">Email</span>
+              <span className="home-contact-value">petergerocs@stepmotions.hu</span>
+            </span>
+          </a>
+        </div>
       </section>
     </main>
   )

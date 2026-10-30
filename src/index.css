@@ -236,6 +236,33 @@ body {
   padding: 80px 10%;
 }
 
+.home-content h1 {
+  margin: clamp(56px, 7vw, 80px) 0 20px;
+  color: #2b5145;
+  opacity: 0.2;
+  text-shadow: 0 10px 24px rgba(43, 81, 69, 0.3);
+  transform: translateY(22px) perspective(500px) rotateX(8deg) scale(0.98);
+  transform-origin: left center;
+  transition:
+    opacity 500ms ease,
+    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    text-shadow 650ms ease;
+}
+
+.home-content h1:first-child {
+  margin-top: 0;
+}
+
+.home-content h1.is-visible {
+  opacity: 1;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75),
+    0 2px 0 rgba(43, 81, 69, 0.18),
+    0 4px 0 rgba(43, 81, 69, 0.12),
+    0 8px 14px rgba(43, 81, 69, 0.2);
+  transform: translateY(0) perspective(500px) rotateX(0) scale(1);
+}
+
 .partner-logos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
@@ -259,6 +286,82 @@ body {
   width: 90px;
   height: 90px;
   object-fit: contain;
+}
+
+.home-contact-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 860px;
+  margin-top: 28px;
+}
+
+.home-contact-card {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid rgba(43, 81, 69, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 8px 24px rgba(38, 48, 46, 0.06);
+  color: #26302e;
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.home-contact-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(43, 81, 69, 0.3);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 14px 30px rgba(38, 48, 46, 0.12);
+}
+
+.home-contact-card:focus-visible {
+  outline: 3px solid rgba(57, 104, 89, 0.4);
+  outline-offset: 3px;
+}
+
+.home-contact-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(57, 104, 89, 0.1);
+  color: #396859;
+}
+
+.home-contact-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.home-contact-copy {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.home-contact-label {
+  color: #6e7975;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-contact-value {
+  overflow-wrap: anywhere;
+  color: #2b5145;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 /* About page */
@@ -900,8 +1003,39 @@ body {
     padding: 48px 6%;
   }
 
+  .home-contact-links {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .home-contact-card {
+    gap: 12px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .home-contact-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .home-contact-value {
+    font-size: 15px;
+  }
+
   .home-content h1 {
     font-size: clamp(28px, 8vw, 38px);
+    margin-top: 48px;
+    transform: translateY(16px) perspective(500px) rotateX(6deg) scale(0.99);
+  }
+
+  .home-content h1.is-visible {
+    text-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.75),
+      0 2px 0 rgba(43, 81, 69, 0.16),
+      0 5px 10px rgba(43, 81, 69, 0.2);
   }
 
   .home-content p {
@@ -1007,6 +1141,13 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .home-content h1 {
+    opacity: 1;
+    text-shadow: none;
+    transform: none;
+    transition: none;
+  }
+
   .wave-heading span,
   .gallery-filter,
   .gallery-card,
@@ -1026,6 +1167,7 @@ body {
   }
 
   .contact-form button,
+  .home-contact-card,
   .header-nav,
   .header-nav a,
   .menu-toggle,
