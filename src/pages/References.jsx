@@ -112,10 +112,10 @@ const videos = [
     title: 'Kreatív',
   },
   {
-    id: 'kreativ-4',
+    id: 'konyvtrailer',
     src: 'https://www.youtube.com/embed/9Kmhoc7gLlY',
     category: 'video',
-    title: 'Kreatív',
+    title: 'Könyvtrailer',
   },
 ]
 
@@ -175,7 +175,7 @@ function References() {
         <p className="references-eyebrow">Stepmotions · Válogatás</p>
         <h1>Munkáim</h1>
         <p className="references-intro">
-          Tekintsd meg munkáimat, tetszés szerint szűrj rá a számodra releváns kategóriáa!
+          Tekintsd meg munkáimat, tetszés szerint szűrj rá a számodra releváns kategóriára!
         </p>
       </header>
 
