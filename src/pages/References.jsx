@@ -8,8 +8,8 @@ const filters = [
 
 const photoFilters = [
   { label: 'Összes fotó', value: 'all' },
-  { label: 'Tárgyak', value: 'tartgyfoto' },
-  { label: 'Ételek', value: 'targyfoto' },
+  { label: 'Tárgyak', value: 'targyfoto' },
+  { label: 'Ételek', value: 'etelfoto' },
   { label: 'Portrék', value: 'portrefoto' },
   { label: 'Események', value: 'esemenyfoto' },
 ]
@@ -129,13 +129,13 @@ const photos = Object.entries(
   id: path,
   src,
   category: 'photo',
-  photoCategory: path.endsWith('/tárgy1.jpg', '/tárgy2.jpg', '/tárgy3.jpg')
+  photoCategory: path.includes('/tárgy')
     ? 'targyfoto'
-    : path.endsWith('/kaja1.jpg', '/kaja2.jpg')
+    : path.includes('/kaja')
       ? 'etelfoto'
-    : path.endsWith('/portré1.jpg', '/portré2.jpg', '/portré3.jpg', '/portré4.jpg', '/portré5.jpg')
+    : path.includes('/portré')
       ? 'portrefoto'
-    : path.endsWith('/esemény1.jpg', '/esemény2.jpg', '/esemény3.jpg', '/esemény4.jpg', '/esemény5.jpg', '/esemény6.jpg')
+    : path.includes('/esemény')
       ? 'esemenyfoto'
     : null,
   title: getMediaTitle(path),
