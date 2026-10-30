@@ -123,13 +123,13 @@ function Home() {
         <p>Az alábbi témákban vállalok megkereséseket, de már egyéb kategóriában is szívesen alkotok a kretivitás szabadságán.</p>
         <p>TODO: berakni a kategóriákat</p>
 
-        <h1>Kiemelt munkáink</h1>
+        <h1>Kiemelt munkák</h1>
         <p>
           TODO!!! - tt pár fotó és videó lesz, videók "gifként"
         </p>
         <p>Ötlet: vagy csempés megoldásban, vaaaagy ilyen körbelapozóson. Én utóbbit érdekesebbnek tartom.</p>
 
-        <h1>Partnereink</h1>
+        <h1>Partnerek</h1>
         <ul className="partner-logos">
           {partnerLogos.map((partner) => (
             <li key={partner.name}>
