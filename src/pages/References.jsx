@@ -163,8 +163,6 @@ function References() {
   const [playingVideo, setPlayingVideo] = useState(null)
   const galleryRef = useRef(null)
   const cardPositions = useRef(new Map())
-  const isFoodFilter =
-    activeFilter === 'photo' && activePhotoFilter === 'etelfoto'
   const visibleProjects = projects.filter(
     (project) =>
       (activeFilter === 'all' || project.category === activeFilter) &&
@@ -255,7 +253,7 @@ function References() {
 
       <section
         ref={galleryRef}
-        className={`references-gallery${isFoodFilter ? ' references-gallery--food' : ''}`}
+        className="references-gallery"
         aria-label="Munkák galériája"
         aria-live="polite"
       >

@@ -369,13 +369,6 @@ body {
   column-gap: clamp(18px, 3vw, 32px);
 }
 
-.references-gallery--food {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(18px, 3vw, 32px);
-}
-
 .gallery-empty {
   column-span: all;
   margin: 0;
@@ -728,9 +721,6 @@ body {
     columns: 1;
   }
 
-  .references-gallery--food .gallery-card {
-    margin-bottom: 0;
-  }
 }
 
 /* Mobile-specific overrides */
