@@ -41,6 +41,53 @@ const partnerLogos = Object.entries(
   }
 })
 
+const workCategories = [
+  {
+    label: 'Mood videó',
+    icon: <><rect x="3" y="6" width="13" height="12" rx="2" /><path d="m16 10 5-3v10l-5-3z" /><path d="m7 3 1 2m8-2-1 2" /></>,
+  },
+  {
+    label: 'Videó spot',
+    icon: <><path d="M3 5h12l6 4v6l-6 4H3z" /><path d="M15 5v14M7 9v6m4-6v6" /></>,
+  },
+  {
+    label: 'Werkfilm',
+    icon: <><rect x="3" y="6" width="13" height="12" rx="2" /><path d="m16 10 5-3v10l-5-3zM6 3l2 3m4-3 2 3" /></>,
+  },
+  {
+    label: 'Reklám',
+    icon: <><path d="m3 11 15-6v14L3 13z" /><path d="M7 14v5a2 2 0 0 0 4 0v-3M21 10v4" /></>,
+  },
+  {
+    label: 'Dokumentumfilm',
+    icon: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 8h10M7 12h10M7 16h6" /><circle cx="18" cy="16" r="1" /></>,
+  },
+  {
+    label: 'Esemény dokumentáció',
+    icon: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18" /><circle cx="9" cy="15" r="2" /><path d="M14 14h4m-4 3h4" /></>,
+  },
+  {
+    label: 'Videóklip',
+    icon: <><path d="m9 18 10-2V4L9 6z" /><circle cx="6" cy="18" r="3" /><circle cx="16" cy="16" r="3" /></>,
+  },
+  {
+    label: 'Tárgyfotó',
+    icon: <><rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></>,
+  },
+  {
+    label: 'Étel fotó',
+    icon: <><path d="M4 10h16l-1.5 10h-13z" /><path d="M7 10a5 5 0 0 1 10 0M12 5V3M8 6 6.5 4.5M16 6l1.5-1.5" /></>,
+  },
+  {
+    label: 'Portréfotó',
+    icon: <><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>,
+  },
+  {
+    label: 'Eseményfotó',
+    icon: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18" /><path d="m8 15 2 2 5-5" /></>,
+  },
+]
+
 function Home() {
   const subtitle = 'Professzionális videó- és képgyártás'
   const homeContentRef = useRef(null)
@@ -121,7 +168,18 @@ function Home() {
         <h1>Mivel foglalkozom?</h1>
         <p>Portfóliómat mindig is igyekeztem változatosan alakítani úgy, hogy közben a folyamat főként a kikapcsolódásról és a közvetítésről szóljon, amit átadok a videóimmal és fotóimmal.</p>
         <p>Az alábbi témákban vállalok megkereséseket, de már egyéb kategóriában is szívesen alkotok a kretivitás szabadságán.</p>
-        <p>TODO: berakni a kategóriákat</p>
+        <ul className="work-categories" aria-label="Munkakategóriák">
+          {workCategories.map(({ label, icon }) => (
+            <li className="work-category" key={label}>
+              <span className="work-category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                  {icon}
+                </svg>
+              </span>
+              <span>{label}</span>
+            </li>
+          ))}
+        </ul>
 
         <h1>Kiemelt munkák</h1>
         <p>
