@@ -1,5 +1,5 @@
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import headerVideo from '../assets/home-header.mp4'
 import headerTitle from '../assets/logo_transp_white.svg'
 
@@ -116,11 +116,8 @@ const workCategories = [
 function Home() {
   const subtitle = 'Professzionális videó- és képgyártás'
   const homeContentRef = useRef(null)
-  const featuredViewportRef = useRef(null)
-  const featuredTrackRef = useRef(null)
   const touchStartX = useRef(null)
   const [featuredIndex, setFeaturedIndex] = useState(0)
-  const [featuredOffset, setFeaturedOffset] = useState(0)
 
   useEffect(() => {
     const headings = homeContentRef.current?.querySelectorAll('h1')
@@ -148,37 +145,23 @@ function Home() {
     return () => observer.disconnect()
   }, [])
 
-  useLayoutEffect(() => {
-    const viewport = featuredViewportRef.current
-    const track = featuredTrackRef.current
-    const activeSlide = track?.children[featuredIndex]
-    if (!viewport || !track || !activeSlide) return
-
-    const centerActiveSlide = () => {
-      setFeaturedOffset(
-        viewport.clientWidth / 2 -
-          activeSlide.offsetLeft -
-          activeSlide.clientWidth / 2
-      )
-    }
-
-    centerActiveSlide()
-    if (typeof ResizeObserver === 'undefined') {
-      window.addEventListener('resize', centerActiveSlide)
-      return () => window.removeEventListener('resize', centerActiveSlide)
-    }
-
-    const resizeObserver = new ResizeObserver(centerActiveSlide)
-    resizeObserver.observe(viewport)
-
-    return () => resizeObserver.disconnect()
-  }, [featuredIndex])
-
   const showFeaturedWork = (direction) => {
     setFeaturedIndex((currentIndex) =>
       (currentIndex + direction + featuredWorks.length) % featuredWorks.length
     )
   }
+
+  const featuredSlides = [
+    {
+      work: featuredWorks[(featuredIndex - 1 + featuredWorks.length) % featuredWorks.length],
+      position: 'previous',
+    },
+    { work: featuredWorks[featuredIndex], position: 'active' },
+    {
+      work: featuredWorks[(featuredIndex + 1) % featuredWorks.length],
+      position: 'next',
+    },
+  ]
 
   return (
     <main className="home">
@@ -251,7 +234,6 @@ function Home() {
         >
           <div
             className="featured-carousel-viewport"
-            ref={featuredViewportRef}
             onTouchStart={(event) => {
               touchStartX.current = event.changedTouches[0].clientX
             }}
@@ -262,26 +244,21 @@ function Home() {
               touchStartX.current = null
             }}
           >
-            <div
-              ref={featuredTrackRef}
-              className="featured-carousel-track"
-              style={{ transform: `translateX(${featuredOffset}px)` }}
-            >
-              {featuredWorks.map((work, index) => {
-                const isActive = index === featuredIndex
-                return (
-                  <article
-                    className={`featured-slide${isActive ? ' is-active' : ''}`}
-                    key={work.id}
-                    aria-label={`${work.title}, ${index + 1} / ${featuredWorks.length}`}
-                    aria-roledescription="slide"
-                    aria-hidden={!isActive}
-                  >
-                    <img src={work.src} alt={work.title} loading="lazy" />
-                  </article>
-                )
-              })}
-            </div>
+            {featuredSlides.map(({ work, position }) => (
+              <article
+                className={`featured-slide featured-slide--${position}`}
+                key={work.id}
+                aria-label={`${work.title}, ${featuredIndex + 1} / ${featuredWorks.length}`}
+                aria-roledescription="slide"
+                aria-hidden={position !== 'active'}
+              >
+                <img
+                  src={work.src}
+                  alt={position === 'active' ? work.title : ''}
+                  loading="lazy"
+                />
+              </article>
+            ))}
           </div>
           <div className="featured-carousel-controls">
             <button
