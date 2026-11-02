@@ -1,5 +1,5 @@
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import headerVideo from '../assets/home-header.mp4'
 import headerTitle from '../assets/logo_transp_white.svg'
 
@@ -40,6 +40,45 @@ const partnerLogos = Object.entries(
     name: partnerNames[fileName] ?? fileName.replace(/[-_]/g, ' '),
   }
 })
+
+const featuredVideos = [
+  { id: 'LJezvlKljZA', title: 'Showreel' },
+  { id: 'xaRpd61jutU', title: 'Rendezvény' },
+  { id: 'cc65QtvYuL8', title: 'Vállalkozás' },
+  { id: 'OfX--SSsJpw', title: 'Sport' },
+]
+
+const featuredPhotos = Object.entries(
+  import.meta.glob('../assets/ref_pictures/*.{jpg,jpeg,png,webp,avif}', {
+    eager: true,
+    query: '?url',
+    import: 'default',
+  })
+).map(([path, src]) => ({
+  id: path,
+  src,
+  title: (() => {
+    const fileName = path.split('/').pop().replace(/\.[^.]+$/, '')
+    const category = fileName.replace(/\d+$/, '')
+    const photoNumber = fileName.match(/\d+$/)?.[0]
+    const categoryNames = {
+      kaja: 'Étel-ital',
+      'portré': 'Portré',
+      'tárgy': 'Tárgy',
+      'esemény': 'Esemény',
+    }
+    return `${categoryNames[category] ?? category} ${photoNumber ?? ''}`.trim()
+  })(),
+  type: 'photo',
+}))
+
+const featuredWorks = Array.from(
+  { length: Math.max(featuredVideos.length, featuredPhotos.length) },
+  (_, index) => [
+    featuredVideos[index] && { ...featuredVideos[index], type: 'video' },
+    featuredPhotos[index],
+  ].filter(Boolean)
+).flat()
 
 const workCategories = [
   {
@@ -91,6 +130,8 @@ const workCategories = [
 function Home() {
   const subtitle = 'Professzionális videó- és képgyártás'
   const homeContentRef = useRef(null)
+  const touchStartX = useRef(null)
+  const [featuredIndex, setFeaturedIndex] = useState(0)
 
   useEffect(() => {
     const headings = homeContentRef.current?.querySelectorAll('h1')
@@ -117,6 +158,12 @@ function Home() {
 
     return () => observer.disconnect()
   }, [])
+
+  const showFeaturedWork = (direction) => {
+    setFeaturedIndex((currentIndex) =>
+      (currentIndex + direction + featuredWorks.length) % featuredWorks.length
+    )
+  }
 
   return (
     <main className="home">
@@ -182,10 +229,87 @@ function Home() {
         </ul>
 
         <h1>Kiemelt munkák</h1>
-        <p>
-          TODO!!! - tt pár fotó és videó lesz, videók "gifként"
-        </p>
-        <p>Ötlet: vagy csempés megoldásban, vaaaagy ilyen körbelapozóson. Én utóbbit érdekesebbnek tartom.</p>
+        <section
+          className="featured-carousel"
+          aria-label="Kiemelt munkák"
+          aria-roledescription="carousel"
+        >
+          <div
+            className="featured-carousel-viewport"
+            onTouchStart={(event) => {
+              touchStartX.current = event.changedTouches[0].clientX
+            }}
+            onTouchEnd={(event) => {
+              if (touchStartX.current === null) return
+              const distance = event.changedTouches[0].clientX - touchStartX.current
+              if (Math.abs(distance) > 50) showFeaturedWork(distance < 0 ? 1 : -1)
+              touchStartX.current = null
+            }}
+          >
+            <div
+              className="featured-carousel-track"
+              style={{ transform: `translateX(-${featuredIndex * 100}%)` }}
+            >
+              {featuredWorks.map((work, index) => {
+                const isActive = index === featuredIndex
+                return (
+                  <article
+                    className="featured-slide"
+                    key={work.id}
+                    aria-label={`${work.title}, ${index + 1} / ${featuredWorks.length}`}
+                    aria-roledescription="slide"
+                    aria-hidden={!isActive}
+                  >
+                    {work.type === 'video' ? (
+                      isActive ? (
+                        <iframe
+                          src={`https://www.youtube-nocookie.com/embed/${work.id}?autoplay=1&mute=1&loop=1&playlist=${work.id}&controls=0&rel=0&playsinline=1`}
+                          title={`${work.title} – kiemelt videó`}
+                          allow="autoplay; encrypted-media; picture-in-picture"
+                          referrerPolicy="strict-origin-when-cross-origin"
+                        />
+                      ) : (
+                        <img
+                          src={`https://img.youtube.com/vi/${work.id}/hqdefault.jpg`}
+                          alt=""
+                          loading="lazy"
+                        />
+                      )
+                    ) : (
+                      <img src={work.src} alt={work.title} loading="lazy" />
+                    )}
+                    <span className="featured-slide-title">{work.title}</span>
+                  </article>
+                )
+              })}
+            </div>
+          </div>
+          <div className="featured-carousel-controls">
+            <button
+              className="featured-carousel-arrow"
+              type="button"
+              onClick={() => showFeaturedWork(-1)}
+              aria-label="Előző kiemelt munka"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <span className="featured-carousel-count" aria-live="polite">
+              {featuredIndex + 1} / {featuredWorks.length}
+            </span>
+            <button
+              className="featured-carousel-arrow"
+              type="button"
+              onClick={() => showFeaturedWork(1)}
+              aria-label="Következő kiemelt munka"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </section>
 
         <h1>Partnerek</h1>
         <ul className="partner-logos">
