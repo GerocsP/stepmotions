@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import headerVideo from '../assets/home-header.mp4'
 import headerTitle from '../assets/logo_transp_white.svg'
 
@@ -41,15 +41,8 @@ const partnerLogos = Object.entries(
   }
 })
 
-const featuredVideos = [
-  { id: 'LJezvlKljZA', title: 'Showreel' },
-  { id: 'xaRpd61jutU', title: 'Rendezvény' },
-  { id: 'cc65QtvYuL8', title: 'Vállalkozás' },
-  { id: 'OfX--SSsJpw', title: 'Sport' },
-]
-
 const featuredPhotos = Object.entries(
-  import.meta.glob('../assets/ref_pictures/*.{jpg,jpeg,png,webp,avif}', {
+  import.meta.glob('../assets/main_work/*.{gif,jpg,jpeg,png,webp,avif}', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -69,16 +62,9 @@ const featuredPhotos = Object.entries(
     }
     return `${categoryNames[category] ?? category} ${photoNumber ?? ''}`.trim()
   })(),
-  type: 'photo',
 }))
 
-const featuredWorks = Array.from(
-  { length: Math.max(featuredVideos.length, featuredPhotos.length) },
-  (_, index) => [
-    featuredVideos[index] && { ...featuredVideos[index], type: 'video' },
-    featuredPhotos[index],
-  ].filter(Boolean)
-).flat()
+const featuredWorks = featuredPhotos
 
 const workCategories = [
   {
@@ -130,8 +116,11 @@ const workCategories = [
 function Home() {
   const subtitle = 'Professzionális videó- és képgyártás'
   const homeContentRef = useRef(null)
+  const featuredViewportRef = useRef(null)
+  const featuredTrackRef = useRef(null)
   const touchStartX = useRef(null)
   const [featuredIndex, setFeaturedIndex] = useState(0)
+  const [featuredOffset, setFeaturedOffset] = useState(0)
 
   useEffect(() => {
     const headings = homeContentRef.current?.querySelectorAll('h1')
@@ -158,6 +147,32 @@ function Home() {
 
     return () => observer.disconnect()
   }, [])
+
+  useLayoutEffect(() => {
+    const viewport = featuredViewportRef.current
+    const track = featuredTrackRef.current
+    const activeSlide = track?.children[featuredIndex]
+    if (!viewport || !track || !activeSlide) return
+
+    const centerActiveSlide = () => {
+      setFeaturedOffset(
+        viewport.clientWidth / 2 -
+          activeSlide.offsetLeft -
+          activeSlide.clientWidth / 2
+      )
+    }
+
+    centerActiveSlide()
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', centerActiveSlide)
+      return () => window.removeEventListener('resize', centerActiveSlide)
+    }
+
+    const resizeObserver = new ResizeObserver(centerActiveSlide)
+    resizeObserver.observe(viewport)
+
+    return () => resizeObserver.disconnect()
+  }, [featuredIndex])
 
   const showFeaturedWork = (direction) => {
     setFeaturedIndex((currentIndex) =>
@@ -236,6 +251,7 @@ function Home() {
         >
           <div
             className="featured-carousel-viewport"
+            ref={featuredViewportRef}
             onTouchStart={(event) => {
               touchStartX.current = event.changedTouches[0].clientX
             }}
@@ -247,38 +263,21 @@ function Home() {
             }}
           >
             <div
+              ref={featuredTrackRef}
               className="featured-carousel-track"
-              style={{ transform: `translateX(-${featuredIndex * 100}%)` }}
+              style={{ transform: `translateX(${featuredOffset}px)` }}
             >
               {featuredWorks.map((work, index) => {
                 const isActive = index === featuredIndex
                 return (
                   <article
-                    className="featured-slide"
+                    className={`featured-slide${isActive ? ' is-active' : ''}`}
                     key={work.id}
                     aria-label={`${work.title}, ${index + 1} / ${featuredWorks.length}`}
                     aria-roledescription="slide"
                     aria-hidden={!isActive}
                   >
-                    {work.type === 'video' ? (
-                      isActive ? (
-                        <iframe
-                          src={`https://www.youtube-nocookie.com/embed/${work.id}?autoplay=1&mute=1&loop=1&playlist=${work.id}&controls=0&rel=0&playsinline=1`}
-                          title={`${work.title} – kiemelt videó`}
-                          allow="autoplay; encrypted-media; picture-in-picture"
-                          referrerPolicy="strict-origin-when-cross-origin"
-                        />
-                      ) : (
-                        <img
-                          src={`https://img.youtube.com/vi/${work.id}/hqdefault.jpg`}
-                          alt=""
-                          loading="lazy"
-                        />
-                      )
-                    ) : (
-                      <img src={work.src} alt={work.title} loading="lazy" />
-                    )}
-                    <span className="featured-slide-title">{work.title}</span>
+                    <img src={work.src} alt={work.title} loading="lazy" />
                   </article>
                 )
               })}
