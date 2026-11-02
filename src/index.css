@@ -289,6 +289,11 @@ body {
   transform: translateY(0) perspective(500px) rotateX(0) scale(1);
 }
 
+.home-content p{
+  font-size: 20px;
+  text-align: justify;
+}
+
 .work-categories {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -544,7 +549,7 @@ body {
 
 .home-contact-label {
   color: #6e7975;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -553,7 +558,7 @@ body {
 .home-contact-value {
   overflow-wrap: anywhere;
   color: #2b5145;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
 }
 
@@ -572,6 +577,11 @@ body {
   font-size: clamp(36px, 5vw, 56px);
   letter-spacing: -0.04em;
   text-align: center;
+}
+
+.aboutPage p{
+  font-size: 20px;
+  text-align: justify;
 }
 
 .about-layout {
@@ -644,7 +654,7 @@ body {
 .references-intro {
   margin: 0;
   color: #56615e;
-  font-size: clamp(16px, 2vw, 18px);
+  font-size: 20px;
   line-height: 1.7;
 }
 
@@ -858,6 +868,10 @@ body {
   text-align: center;
 }
 
+.contact-page p{
+  font-size: 18px;
+}
+
 .contact-intro {
   margin: 0 auto 40px;
   color: #56615e;
@@ -884,6 +898,7 @@ body {
 .contact-form {
   display: grid;
   gap: 22px;
+  font-size: 16px;
 }
 
 .form-field {
@@ -895,7 +910,7 @@ body {
 .form-field label,
 .service-field legend {
   color: #26302e;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 600;
 }
 
