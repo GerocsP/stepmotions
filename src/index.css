@@ -1467,9 +1467,9 @@ body {
   .footerPage {
     align-items: stretch;
     flex-direction: column;
-    gap: 12px;
+    gap: 30px;
     padding: 16px 18px 76px;
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .footer-contact-group {
