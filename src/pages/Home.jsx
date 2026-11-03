@@ -227,6 +227,9 @@ function Home() {
         </ul>
 
         <h1>Kiemelt munkák</h1>
+        <p>Bár minden munkám másés más miatt kedves a szívemnek, mégis vannak olyan projektek, amelyek különösen közel állnak akártéma, akár a hazsnált
+          technikák és eszközök miatt. Ebből készítettem egy váélogatást, viszont további alkotásokat a <a className="referencesLink" href="/references"><strong>Munkáim</strong></a> menüpont alatt találhattok.
+        </p>
         <section
           className="featured-carousel"
           aria-label="Kiemelt munkák"
