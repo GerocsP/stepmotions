@@ -609,10 +609,7 @@ body {
 }
 
 .about-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
-  align-items: stretch;
-  gap: clamp(24px, 4vw, 48px);
+  display: flow-root;
 }
 
 .about-copy,
@@ -621,27 +618,23 @@ body {
 }
 
 .about-copy {
-  display: grid;
-  align-content: start;
   color: #56615e;
   line-height: 1.7;
   text-align: left;
 }
 
 .about-photo {
-  display: flex;
-  min-width: 0;
-  margin: 0;
+  float: right;
+  width: min(42%, 420px);
+  margin: 0 0 24px 36px;
 }
 
 .about-photo img {
   display: block;
   width: 100%;
-  min-height: 280px;
+  height: auto;
   border-radius: 10px;
   box-shadow: 0 16px 40px rgba(38, 48, 46, 0.18);
-  object-fit: cover;
-  object-position: center;
 }
 
 /* References page */
@@ -1073,8 +1066,15 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .about-layout {
-    grid-template-columns: 1fr;
+  .about-photo {
+    float: none;
+    width: min(100%, 440px);
+    margin: 0 auto 24px;
+  }
+
+  .about-photo img {
+    width: 100%;
+    height: auto;
   }
 
   .references-gallery {
@@ -1386,15 +1386,6 @@ body {
   .aboutPage h1 {
     margin: 0 0 24px;
     font-size: clamp(32px, 8vw, 42px);
-  }
-
-  .about-layout {
-    gap: 20px;
-  }
-
-  .about-photo img {
-    min-height: 0;
-    max-height: 440px;
   }
 
   .referencesPage {

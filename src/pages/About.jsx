@@ -8,6 +8,15 @@ function About(){
         <div className="about-layout">
           <section className="about-copy">
             <p>Sziasztok! Péter vagyok, a Stepmotions megálmodója.</p>
+            <figure className="about-photo">
+              <img src={aboutPortrait} alt="Gerőcs Péter, a Stepmotions alapítója" />
+            </figure>
+            <p>Egészen gyerekkorom óta érdekeltek a kreativitás különböző kifejezőeszközei. Szerettem alkotni, ahol leginkább maga a folyamat kötött
+              le mindig is. Így külön öröm számomra, hogy fenőttként a munkámban is kiaknázhatom akreativitás különbözőágazatait. Célom a szakmai
+              portfólió bemutatásán kívül (<a className="referencesLink" href="/references"><strong>Munkáim</strong></a>) az, hogy kicsit magamat is 
+              bemutassam pár gondolatban, ugyanis fontosnak tartom az emberi kapcsolódást is az alkotási folyamatban. Tapasztalataim alapján sokkal könnyebb
+              kialakítani a szimbiózist, ha megvan a közös hang, így kérlek engedjétek meg, hogy pár mondatban bemutatkozzak.
+            </p>
             <p>
               16 éve dolgozom vágóként és operatőrként. Másik szakmám a
               szépirodalom: a két terület kiválóan támogatja egymást: vizualitás
@@ -16,9 +25,6 @@ function About(){
               Dolgozom hangtechnikusokkal és drónpilótákkal.
             </p>
           </section>
-          <figure className="about-photo">
-            <img src={aboutPortrait} alt="Gerőcs Péter, a Stepmotions alapítója" />
-          </figure>
         </div>
       </div>
     )
