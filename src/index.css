@@ -596,7 +596,7 @@ body {
 }
 
 .aboutPage h1 {
-  margin: -50px 0 32px;
+  margin: 0 0 46px;
   color: #26302e;
   font-size: clamp(36px, 5vw, 56px);
   letter-spacing: -0.04em;

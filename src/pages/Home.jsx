@@ -199,20 +199,21 @@ function Home() {
       </section>
 
       <section className="home-content" ref={homeContentRef}>
-        <h1>Kik vagyunk mi?</h1>
+        <h1>Üdv az oldalamon!</h1>
         <p>A Stepmotions létrejötte óta számomra az ügyfél elégedettsége a legfontosabb. Éppen ezért úgy dolgozom, hogy a kliens észre se vagy a
           munkafolyamatot. A megállapodást követően napokon belül leszállítom a megrendelt végterméket, amely a legmagasabb szakmai kritériumoknak felel meg.
         </p>
         <p>Az oldal célja az ügyfél számára a portfólióm bemutatása és lehetőség a közös munkára.</p>
-        <p>Legfontosabb általános tudnivalókat megtalálsz a nyitóoldalon, aho bemutatom milyen témákban dolgozom, betekintést nyújtok számomra különösen kedves projektjeimbe is,
-          partnereimet is bemutatva akikkel volt szerencsém a korábbiakban és akár a jelenben is együtt dolgozni.Az oldal alján elérhetőségeimet is megtalálhatod.</p>
-        <p>A kiemelt munkáimon kívül külön fülön több alkotásomat is bemutatom bátorkodva egy kicsit magamról is mesélek a vnatkozó szegmensben. Amennyiben érdekesnek találnád a közös
-          munka lehetőségét, a Kapcsolat fülön vedd fel velem bátran a kapcsolatot direkt formában az ottani formot kitöltve.
+        <p>A legfontosabb általános tudnivalókat megtalálod a nyitóoldalon, ahol bemutatom milyen témákban dolgozom, betekintést nyújtok a számomra különösen kedves projektjeimbe is,
+          partnereimet is bemutatva, akikkel volt szerencsém a korábbiakban és akár a jelenben is együtt dolgozni. Az oldal alján elérhetőségeimet is megtalálhatod, de
+          a <a className="referencesLink" href="/contact"><strong>Kapcsolat</strong></a> fülön direkt eléréssel is felkereshetsz.</p>
+        <p>A kiemelt munkáimon kívül <a className="referencesLink" href="/references"><strong>külön fülön</strong></a> több alkotásomat is bemutatom, emellett bátorkodtam egy kicsit magamról is mesélni a <a className="referencesLink" href="/about"><strong>vonatkozó szegmensben</strong></a>. Amennyiben érdekesnek találnád a közös
+          munka lehetőségét, a <a className="referencesLink" href="/contact"><strong>vedd fel velem bátran a kapcsolatot direkt formában</strong></a>.
         </p>
 
         <h1>Mivel foglalkozom?</h1>
         <p>Portfóliómat mindig is igyekeztem változatosan alakítani úgy, hogy közben a folyamat főként a kikapcsolódásról és a közvetítésről szóljon, amit átadok a videóimmal és fotóimmal.</p>
-        <p>Az alábbi témákban vállalok megkereséseket, de már egyéb kategóriában is szívesen alkotok a kretivitás szabadságán.</p>
+        <p>Az alábbi témákban vállalok megkereséseket, de akár egyéb kategóriában is szívesen alkotok a kreativitás szabadságán.</p>
         <ul className="work-categories" aria-label="Munkakategóriák">
           {workCategories.map(({ label, icon }) => (
             <li className="work-category" key={label}>
@@ -227,8 +228,8 @@ function Home() {
         </ul>
 
         <h1>Kiemelt munkák</h1>
-        <p>Bár minden munkám másés más miatt kedves a szívemnek, mégis vannak olyan projektek, amelyek különösen közel állnak akártéma, akár a hazsnált
-          technikák és eszközök miatt. Ebből készítettem egy váélogatást, viszont további alkotásokat a <a className="referencesLink" href="/references"><strong>Munkáim</strong></a> menüpont alatt találhattok.
+        <p>Bár minden munkám más és más miatt kedves a szívemnek, mégis vannak olyan projektek, amelyek különösen közel állnak akár a feldolgozott téma, a közösség vagy akár a használt
+          technikák és eszközök miatt. Ebből készítettem egy válogatást, viszont további alkotásokat a <a className="referencesLink" href="/references"><strong>Munkáim</strong></a> menüpont alatt találhattok.
         </p>
         <section
           className="featured-carousel"
@@ -291,6 +292,9 @@ function Home() {
         </section>
 
         <h1>Partnerek</h1>
+        <p>Büszke vagyok arra, hogy az alábbi cégekkel együttműködhettem az elmúlt években, köszönöm a bizalmukat. Egytől egyig mind jó emlékek fűznek a közös munkához. Vedd 
+          fel velem bátran a <a className="referencesLink" href="/contact"><strong>kapcsolatot</strong></a>, amennyiben akár a cégednek, akár magadnak keresel videóst vagy fotóst.
+        </p>
         <ul className="partner-logos">
           {partnerLogos.map((partner) => (
             <li key={partner.name}>
