@@ -199,7 +199,7 @@ function Home() {
       </section>
 
       <section className="home-content" ref={homeContentRef}>
-        <h1>Üdv az oldalamon!</h1>
+        <h1>Ahol az ötletek formát öntenek!</h1>
         <p>A Stepmotions létrejötte óta számomra az ügyfél elégedettsége a legfontosabb. Éppen ezért úgy dolgozom, hogy a kliens észre se vagy a
           munkafolyamatot. A megállapodást követően napokon belül leszállítom a megrendelt végterméket, amely a legmagasabb szakmai kritériumoknak felel meg.
         </p>
