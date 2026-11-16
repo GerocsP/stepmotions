@@ -50,6 +50,7 @@ const featuredPhotos = Object.entries(
 ).map(([path, src]) => ({
   id: path,
   src,
+  isVideo: /\.mp4$/i.test(path),
   title: (() => {
     const fileName = path.split('/').pop().replace(/\.[^.]+$/, '')
     const category = fileName.replace(/\d+$/, '')
@@ -256,11 +257,23 @@ function Home() {
                 aria-roledescription="slide"
                 aria-hidden={position !== 'active'}
               >
-                <img
-                  src={work.src}
-                  alt={position === 'active' ? work.title : ''}
-                  loading="lazy"
-                />
+                {work.isVideo ? (
+                  <video
+                    src={work.src}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label={position === 'active' ? work.title : undefined}
+                  />
+                ) : (
+                  <img
+                    src={work.src}
+                    alt={position === 'active' ? work.title : ''}
+                    loading="lazy"
+                  />
+                )}
               </article>
             ))}
           </div>
