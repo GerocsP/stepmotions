@@ -42,7 +42,7 @@ const partnerLogos = Object.entries(
 })
 
 const featuredPhotos = Object.entries(
-  import.meta.glob('../assets/main_work/*.{gif,jpg,jpeg,png,webp,avif}', {
+  import.meta.glob('../assets/main_work/*.{mp4,gif,jpg,jpeg,png,webp,avif}', {
     eager: true,
     query: '?url',
     import: 'default',
