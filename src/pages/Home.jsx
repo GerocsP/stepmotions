@@ -200,21 +200,20 @@ function Home() {
       </section>
 
       <section className="home-content" ref={homeContentRef}>
-        <h1>Ahol az ötletek megvalósulnak</h1>
-        <p>A Stepmotions létrejötte óta számomra az ügyfél elégedettsége a legfontosabb. Éppen ezért úgy dolgozom, hogy a kliens észre se vagy a
-          munkafolyamatot. A megállapodást követően napokon belül leszállítom a megrendelt végterméket, amely a legmagasabb szakmai kritériumoknak felel meg.
+        <h1>Ahol az ötletek megvalósulnak helyett Ötletektől a megvalósításig</h1>
+        <p>Számomra az ügyfél elégedettsége a legfontosabb. Éppen ezért úgy dolgozom, hogy észre se vedd a
+          munkafolyamatot. A kreatív koncepció kidolgozása után pár napon belül kézhez kapod a terméket, amely a legmagasabb szakmai sztenderdeknek felel meg.
         </p>
-        <p>Az oldal célja az ügyfél számára a portfólióm bemutatása és lehetőség a közös munkára.</p>
-        <p>A legfontosabb általános tudnivalókat megtalálod a nyitóoldalon, ahol bemutatom milyen témákban dolgozom, betekintést nyújtok a számomra különösen kedves projektjeimbe is,
-          partnereimet is bemutatva, akikkel volt szerencsém a korábbiakban és akár a jelenben is együtt dolgozni. Az oldal alján elérhetőségeimet is megtalálhatod, de
-          a <a className="referencesLink" href="/contact"><strong>Kapcsolat</strong></a> fülön direkt eléréssel is felkereshetsz.</p>
-        <p>A kiemelt munkáimon kívül <a className="referencesLink" href="/references"><strong>külön fülön</strong></a> több alkotásomat is bemutatom, emellett bátorkodtam egy kicsit magamról is mesélni a <a className="referencesLink" href="/about"><strong>vonatkozó szegmensben</strong></a>. Amennyiben érdekesnek találnád a közös
-          munka lehetőségét, a <a className="referencesLink" href="/contact"><strong>vedd fel velem bátran a kapcsolatot direkt formában</strong></a>.
+        <p>Az oldal célja egyrészt a portfólióm bemutatása, másrészt a közös munka lehetőségének a megteremtése.</p>
+        <p>A legfontosabb tudnivalókat megtalálod a nyitóoldalon. Bemutatom, milyen műfajokban dolgozom, megtekintheted a számomra kedves munkáimat, és láthatod a korábbi partnereimet. 
+          Az oldal alján megtalálhatod az elérhetőségeimet, de a <a className="referencesLink" href="/contact"><strong>Kapcsolat</strong></a> fülön
+          közvetlenül is fel tudod venni velem a kapcsolatot
         </p>
 
         <h1>Mivel foglalkozom?</h1>
-        <p>Portfóliómat mindig is igyekeztem változatosan alakítani úgy, hogy közben a folyamat főként a kikapcsolódásról és a közvetítésről szóljon, amit átadok a videóimmal és fotóimmal.</p>
-        <p>Az alábbi témákban vállalok megkereséseket, de akár egyéb kategóriában is szívesen alkotok a kreativitás szabadságán.</p>
+        <p>A portfóliómat mindig igyekeztem változatosan alakítani, hogy megőrizzem a szakmámmal kapcsolatos lelkesedésemet. A videógyártás és a fotózás számomra állandó örömforrás.
+          A legkülönbözőbb helyzetekben próbálhatom ki magam; minden új munka új kihívás, minden kreatív koncepció tele van meglepetésekkel, és minden emberi kapcsolódás egy igazi élmény.</p>
+        <p>Milyen munkákat vállalok?</p>
         <ul className="work-categories" aria-label="Munkakategóriák">
           {workCategories.map(({ label, icon }) => (
             <li className="work-category" key={label}>
@@ -229,9 +228,8 @@ function Home() {
         </ul>
 
         <h1>Kiemelt munkák</h1>
-        <p>Bár minden munkám más és más miatt kedves a szívemnek, mégis vannak olyan projektek, amelyek különösen közel állnak akár a feldolgozott téma, a közösség vagy akár a használt
-          technikák és eszközök miatt. Ebből készítettem egy válogatást, viszont további alkotásokat a <a className="referencesLink" href="/references"><strong>Munkáim</strong></a> menüpont alatt találhattok.
-        </p>
+        <p>Az elmúlt 16 évben több száz videót, filmet és megszámolhatatlanul sok fotót készítettem. Mindegyik hozzám tartozik, mindegyiket sajátomnak tekintem, mégis van néhány,
+          amelyek kifejezetten közel állnak hozzám. Ebből készítettem egy válogatást, viszont további alkotásokat a <a className="referencesLink" href="/references"><strong>Munkáim</strong></a> menüpont alatt találhattok.</p>
         <section
           className="featured-carousel"
           aria-label="Kiemelt munkák"
@@ -305,9 +303,8 @@ function Home() {
         </section>
 
         <h1>Partnerek</h1>
-        <p>Büszke vagyok arra, hogy az alábbi cégekkel együttműködhettem az elmúlt években, köszönöm a bizalmukat. Egytől egyig mind jó emlékek fűznek a közös munkához. Vedd 
-          fel velem bátran a <a className="referencesLink" href="/contact"><strong>kapcsolatot</strong></a>, amennyiben akár a cégednek, akár magadnak keresel videóst vagy fotóst.
-        </p>
+        <p>Büszke vagyok arra, hogy az elmúlt években az alábbi partnerekkel működhettem együtt.
+          Mindegyik munka kreatív kihívást és a megoldás örömét jelentette számomra. Ha a cégednek vagy magadnak fotóst vagy videóst keresel, vedd fel velem bátran a <a className="referencesLink" href="/contact"><strong>kapcsolatot</strong></a>! </p>
         <ul className="partner-logos">
           {partnerLogos.map((partner) => (
             <li key={partner.name}>

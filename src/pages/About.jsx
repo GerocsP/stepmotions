@@ -7,22 +7,26 @@ function About(){
         <h1>A kamera mögött</h1>
         <div className="about-layout">
           <section className="about-copy">
-            <p>Sziasztok! Péter vagyok, a Stepmotions megálmodója.</p>
+            <p>Péter vagyok, a Stepmotions megálmodója.</p>
             <figure className="about-photo">
               <img src={aboutPortrait} alt="Gerőcs Péter, a Stepmotions alapítója" />
             </figure>
-            <p>Egészen gyerekkorom óta érdekeltek a kreativitás különböző kifejezőeszközei. Szerettem alkotni, ahol leginkább maga a folyamat kötött
-              le mindig is. Így külön öröm számomra, hogy fenőttként a munkámban is kiaknázhatom a kreativitás különböző ágazatait. Célom a szakmai
-              portfólió bemutatásán kívül (<a className="referencesLink" href="/references"><strong>Munkáim</strong></a>) az, hogy kicsit magamat is 
-              bemutassam pár gondolatban, ugyanis fontosnak tartom az emberi kapcsolódást is az alkotási folyamatban. Tapasztalataim alapján sokkal könnyebb
-              kialakítani a szimbiózist, ha megvan a közös hang, így kérlek engedjétek meg, hogy pár mondatban bemutatkozzak.
+            <p>Állítólag már három éves koromban mindent szétszereltem.
+              Telefont, rádiót, ami a kezem ügyébe került. Pár évvel később már nem csak szét,
+              hanem össze is. A kreativitás számomra az élet hitbizománya, melyet két területen 
+              kamatoztatok: alkotóművészként irodalommal, alkalmazott művészként pedig fotózással 
+              és videózással foglalkozom. Előbbi elhatározás 13 éves koromban, utóbbi 25 éves 
+              koromban született meg. Most 41 vagyok.
             </p>
             <p>
-              16 éve dolgozom vágóként és operatőrként. Másik szakmám a
-              szépirodalom: a két terület kiválóan támogatja egymást: vizualitás
-              az irodalomban, kreatív koncepció a vizualitásban. A legmodernebb
-              SONY kamerákkal dolgozom, és broadcast minőségben rögzítek hangot.
-              Dolgozom hangtechnikusokkal és drónpilótákkal.
+              A két terület kiválóan támogatja egymást: vizualitás az irodalomban, kreatív 
+              koncepció a vizualitásban. Az ELTE esztétika tanszékének doktori képzésén az 
+              elmúlt 40 év magyar regényirodalmának intermedialitásával foglalkoztam: fotó és 
+              film a regényekben; ekfrasztikus képleírások. Videóimmal pedig igyekszem, még a 
+              legegyszerűbb műfajokban is, történetet mesélni.
+            </p>
+            <p>Ami a technikai standardokat illeti: a legmodernebb SONY kamerákkal dolgozom, 
+              és broadcast minőségben rögzítek hangot. Dolgozom hangtechnikusokkal és drónpilótákkal.
             </p>
           </section>
         </div>
