@@ -200,7 +200,7 @@ function Home() {
       </section>
 
       <section className="home-content" ref={homeContentRef}>
-        <h1>Ahol az ötletek megvalósulnak helyett Ötletektől a megvalósításig</h1>
+        <h1>Ötletektől a megvalósításig</h1>
         <p>Számomra az ügyfél elégedettsége a legfontosabb. Éppen ezért úgy dolgozom, hogy észre se vedd a
           munkafolyamatot. A kreatív koncepció kidolgozása után pár napon belül kézhez kapod a terméket, amely a legmagasabb szakmai sztenderdeknek felel meg.
         </p>
@@ -229,7 +229,7 @@ function Home() {
 
         <h1>Kiemelt munkák</h1>
         <p>Az elmúlt 16 évben több száz videót, filmet és megszámolhatatlanul sok fotót készítettem. Mindegyik hozzám tartozik, mindegyiket sajátomnak tekintem, mégis van néhány,
-          amelyek kifejezetten közel állnak hozzám. Ebből készítettem egy válogatást, viszont további alkotásokat a <a className="referencesLink" href="/references"><strong>Munkáim</strong></a> menüpont alatt találhattok.</p>
+          amelyek kifejezetten közel állnak hozzám. Ebből készítettem egy válogatást. További alkotásokat a <a className="referencesLink" href="/references"><strong>Munkáim</strong></a> menüpont alatt találhattok.</p>
         <section
           className="featured-carousel"
           aria-label="Kiemelt munkák"
