@@ -1,7 +1,5 @@
 
 import { useRef, useState } from 'react'
-import emailjs from '@emailjs/browser'
-
 function Contact() {
   const formRef = useRef(null)
   const [status, setStatus] = useState('')
@@ -13,14 +11,18 @@ function Contact() {
     setStatus('')
 
     try {
-      await emailjs.sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        {
-          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-        }
-      )
+      const response = await fetch('https://formsubmit.co/ajax/iberpaker.eszti.99@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(Object.fromEntries(new FormData(formRef.current))),
+      })
+
+      if (!response.ok) {
+        throw new Error(`Form submission failed: ${response.status}`)
+      }
 
       setStatus('Üzenet sikeresen elküldve!')
       formRef.current.reset()
@@ -47,7 +49,7 @@ function Contact() {
             <label htmlFor="from_name">Név: *</label>
             <input
               id="from_name"
-              name="from_name"
+              name="Megrendelő neve"
               type="text"
               placeholder="Gerőcs Péter"
               autoComplete="name"
@@ -59,10 +61,12 @@ function Contact() {
             <label htmlFor="reply_to">Email cím: *</label>
             <input
               id="reply_to"
-              name="reply_to"
+              name="Megrendelő email címe"
               type="email"
               placeholder="email@pelda.com"
               autoComplete="email"
+              pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+              title="Adj meg egy érvényes email címet, például email@pelda.com."
               required
             />
           </div>
@@ -71,10 +75,12 @@ function Contact() {
             <label htmlFor="phone">Telefonszám:</label>
             <input
               id="phone"
-              name="phone"
+              name="Megrendelő telefonszáma"
               type="tel"
               placeholder="+36 70 123 4567"
               autoComplete="tel"
+              pattern="\+?[0-9](?:[\s().-]*[0-9]){6,14}"
+              title="7–15 számjegyű telefonszámot adj meg. Szóköz, kötőjel és zárójel használható."
             />
           </div>
 
@@ -107,7 +113,7 @@ function Contact() {
             <label htmlFor="message">Elképzelés: *</label>
             <textarea
               id="message"
-              name="message"
+              name="Elképzelés"
               rows="6"
               placeholder="Itt vázolhatod fel, hogy milyen videót/fotót álmodtál meg, mik az elképzeléseid. Minél több információ, annál jobb!"
               required
@@ -117,7 +123,7 @@ function Contact() {
           <p>A válasszal hamar jelentkezni fogok, részletes igényleírás mellett akár már közvetlen ajánlattal is.</p>
 
           <button type="submit" disabled={sending}>
-            {sending ? 'Sending...' : 'Ajánlatkérés elküldése'}
+            {sending ? 'Küldés...' : 'Ajánlatkérés elküldése'}
           </button>
 
           {status && <p className="form-status" role="status">{status}</p>}
