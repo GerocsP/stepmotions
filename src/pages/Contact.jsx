@@ -4,34 +4,38 @@ function Contact() {
   const formRef = useRef(null)
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault()
     setSending(true)
-    setStatus('')
+    setSubmitted(true)
+    setStatus('Üzenet sikeresen elküldve!')
 
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/iberpaker.eszti.99@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(Object.fromEntries(new FormData(formRef.current))),
+    const formData = Object.fromEntries(new FormData(formRef.current))
+    formRef.current.reset()
+
+    fetch('https://formsubmit.co/ajax/iberpaker.eszti.99@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(formData),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Form submission failed: ${response.status}`)
+        }
       })
-
-      if (!response.ok) {
-        throw new Error(`Form submission failed: ${response.status}`)
-      }
-
-      setStatus('Üzenet sikeresen elküldve!')
-      formRef.current.reset()
-    } catch (error) {
-      console.error(error)
-      setStatus('Az üzenet elküldése sikertelen volt, kérlek próbáld újra.')
-    } finally {
-      setSending(false)
-    }
+      .catch((error) => {
+        console.error(error)
+        setSubmitted(false)
+        setStatus('Az üzenet elküldése sikertelen volt, kérlek próbáld újra.')
+      })
+      .finally(() => {
+        setSending(false)
+      })
   }
 
   return (
@@ -122,8 +126,12 @@ function Contact() {
 
           <p>A válasszal hamar jelentkezni fogok, részletes igényleírás mellett akár már közvetlen ajánlattal is.</p>
 
-          <button type="submit" disabled={sending}>
-            {sending ? 'Küldés...' : 'Ajánlatkérés elküldése'}
+          <button
+            type="submit"
+            disabled={sending || submitted}
+            className={submitted ? 'contact-submit-sent' : undefined}
+          >
+            {submitted ? 'Elküldve!' : sending ? 'Küldés...' : 'Ajánlatkérés elküldése'}
           </button>
 
           {status && <p className="form-status" role="status">{status}</p>}
