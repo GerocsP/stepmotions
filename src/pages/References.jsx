@@ -117,6 +117,84 @@ const videos = [
     category: 'video',
     title: 'Könyvtrailer',
   },
+  {
+    id: 'gyogytorna',
+    src: 'https://www.youtube.com/embed/kSRBVAmqitw',
+    category: 'video',
+    title: 'Gyógytorna',
+  },
+  {
+    id: 'videoclip',
+    src: 'https://www.youtube.com/embed/R6KNO30iqcQ',
+    category: 'video',
+    title: 'Videóklip',
+  },
+  {
+    id: 'livesession',
+    src: 'https://www.youtube.com/embed/bro8bSK9qTM',
+    category: 'video',
+    title: 'Live session - MEHANA',
+  },
+  {
+    id: 'concert',
+    src: 'https://www.youtube.com/embed/lNENLda2lvo',
+    category: 'video',
+    title: 'Koncert',
+  },
+  {
+    id: 'workshop-2',
+    src: 'https://www.youtube.com/embed/PZnHePYa67E',
+    category: 'video',
+    title: 'Workshop',
+  },
+  {
+    id: 'museumproject',
+    src: 'https://www.youtube.com/embed/aqYste-PI7Q',
+    category: 'video',
+    title: 'Múzeum projekt',
+  },
+  {
+    id: 'naturalbacklight',
+    src: 'https://www.youtube.com/embed/ZB5AobeCfCU',
+    category: 'video',
+    title: 'Természetes ellenfény',
+  },
+  {
+    id: 'volunteering',
+    src: 'https://www.youtube.com/embed/l9_FHdCD3fU',
+    category: 'video',
+    title: 'Az Év Önkéntes Programja: InDaHOuse Hungary Egyesület',
+  },
+  {
+    id: 'riport-2',
+    src: 'https://www.youtube.com/embed/MdQE2vvgf2w',
+    category: 'video',
+    title: 'Riportfilm',
+  },
+  {
+    id: 'portre',
+    src: 'https://www.youtube.com/embed/Nexd9HmicII',
+    category: 'video',
+    title: 'Portréfilm - Andrássy hagyaték',
+  },
+  {
+    id: 'tarsadalmicelu-1',
+    src: 'https://www.youtube.com/embed/vwesHwjbDFw',
+    category: 'video',
+    title: 'Társadalmi célú ismeretterjesztő videó',
+  },
+  {
+    id: 'fozes',
+    src: 'https://www.youtube.com/embed/b-5uszQBO6M',
+    category: 'video',
+    title: 'Főzős videó',
+  },
+  {
+    id: 'tarsadalmicelu-2',
+    src: 'https://www.youtube.com/embed/NzLzmWIAjSQ',
+    category: 'video',
+    title: 'Társadalmi célú videó',
+  },
 ]
 
 const photos = Object.entries(
