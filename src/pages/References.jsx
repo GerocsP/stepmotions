@@ -198,7 +198,7 @@ const videos = [
 ]
 
 const photos = Object.entries(
-  import.meta.glob('../assets/ref_pictures/**/*.{jpg,jpeg,png,webp,avif}', {
+  import.meta.glob('../assets/ref_pictures/**/*.{jpg,jpeg,png,webp,avif,jfif}', {
     eager: true,
     query: '?url',
     import: 'default',
