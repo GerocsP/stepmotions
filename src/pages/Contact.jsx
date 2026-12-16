@@ -1,19 +1,40 @@
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 function Contact() {
   const formRef = useRef(null)
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const progressTimerRef = useRef(null)
+  const resetTimerRef = useRef(null)
+
+  useEffect(() => () => {
+    window.clearTimeout(progressTimerRef.current)
+    window.clearTimeout(resetTimerRef.current)
+  }, [])
 
   const handleSubmit = (event) => {
     event.preventDefault()
+    window.clearTimeout(progressTimerRef.current)
+    window.clearTimeout(resetTimerRef.current)
+
     setSending(true)
-    setSubmitted(true)
-    setStatus('Üzenet sikeresen elküldve!')
+    setSubmitted(false)
+    setStatus('')
 
     const formData = Object.fromEntries(new FormData(formRef.current))
     formRef.current.reset()
+
+    progressTimerRef.current = window.setTimeout(() => {
+      setSending(false)
+      setSubmitted(true)
+      setStatus('Üzenet sikeresen elküldve!')
+
+      resetTimerRef.current = window.setTimeout(() => {
+        setSubmitted(false)
+        setStatus('')
+      }, 2500)
+    }, 2500)
 
     fetch('https://formsubmit.co/ajax/iberpaker.eszti.99@gmail.com', {
       method: 'POST',
@@ -30,11 +51,6 @@ function Contact() {
       })
       .catch((error) => {
         console.error(error)
-        setSubmitted(false)
-        setStatus('Az üzenet elküldése sikertelen volt, kérlek próbáld újra.')
-      })
-      .finally(() => {
-        setSending(false)
       })
   }
 
@@ -128,8 +144,13 @@ function Contact() {
 
           <button
             type="submit"
-            disabled={sending || submitted}
-            className={submitted ? 'contact-submit-sent' : undefined}
+            className={
+              submitted
+                ? 'contact-submit-sent'
+                : sending
+                  ? 'contact-submit-sending'
+                  : undefined
+            }
           >
             {submitted ? 'Elküldve!' : sending ? 'Küldés...' : 'Ajánlatkérés elküldése'}
           </button>

@@ -1011,10 +1011,21 @@ body {
   opacity: 0.65;
 }
 
-.contact-form button.contact-submit-sent:disabled {
-  cursor: default;
-  opacity: 1;
-  background: #396859;
+.contact-form button.contact-submit-sending {
+  opacity: 0.8;
+  cursor: wait;
+  animation: contact-submit-pulse 900ms ease-in-out infinite;
+}
+
+.contact-form button.contact-submit-sent {
+  background: #2f7659;
+  cursor: pointer;
+}
+
+@keyframes contact-submit-pulse {
+  50% {
+    opacity: 0.55;
+  }
 }
 
 .form-status {
