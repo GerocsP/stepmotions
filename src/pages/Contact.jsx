@@ -36,7 +36,7 @@ function Contact() {
       }, 2500)
     }, 2500)
 
-    fetch('https://formsubmit.co/ajax/iberpaker.eszti.99@gmail.com', {
+    fetch('https://formsubmit.co/ajax/peter.gerocs@gmail.com', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -168,7 +168,7 @@ function Contact() {
             </li>
             <li>
               <span>Email</span>
-              <a href="mailto:petergerocs@stepmotions.hu">petergerocs@stepmotions.hu</a>
+              <a href="mailto:peter.gerocs@gmail.com">peter.gerocs@gmail.com</a>
             </li>
             <li>
               <span>Facebook</span>
