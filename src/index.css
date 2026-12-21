@@ -359,14 +359,14 @@ body {
 }
 
 .featured-carousel {
-  width: min(100%, 980px);
+  width: min(108%, 1060px);
   margin: 32px auto 56px;
 }
 
 .featured-carousel-viewport {
   position: relative;
   overflow: hidden;
-  height: clamp(260px, 34vw, 360px);
+  height: clamp(280px, 38vw, 400px);
   perspective: 1200px;
   touch-action: pan-y;
 }
@@ -375,7 +375,7 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 31%;
+  width: 33%;
   min-width: 0;
   overflow: hidden;
   border-radius: 0;
@@ -402,7 +402,7 @@ body {
 .featured-slide--active {
   z-index: 1;
   left: 50%;
-  width: 46%;
+  width: 49%;
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, -50%) scale(1);
