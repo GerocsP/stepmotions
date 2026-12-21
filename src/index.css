@@ -1362,32 +1362,39 @@ body {
 
   .featured-carousel {
     margin: 20px auto 40px;
-    width: 100%;
+    width: 124%;
+    margin-left: -12%;
   }
 
   .featured-carousel-viewport {
-    height: clamp(160px, 52vw, 240px);
+    height: clamp(210px, 72vw, 320px);
   }
 
   .featured-slide {
+    height: 100%;
     border-radius: 0;
   }
 
+  .featured-slide img,
+  .featured-slide video {
+    height: 100%;
+  }
+
   .featured-slide--previous {
-    left: 21%;
-    width: 38%;
+    left: 16%;
+    width: 46%;
     opacity: 0.68;
     visibility: visible;
     transform: translate(-50%, -50%) scale(1);
   }
 
   .featured-slide--active {
-    width: 64%;
+    width: 78%;
   }
 
   .featured-slide--next {
-    left: 79%;
-    width: 38%;
+    left: 84%;
+    width: 46%;
     opacity: 0.68;
     visibility: visible;
     transform: translate(-50%, -50%) scale(1);
