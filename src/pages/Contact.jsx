@@ -1,44 +1,63 @@
 
-import { useRef, useState } from 'react'
-import emailjs from '@emailjs/browser'
-
+import { useEffect, useRef, useState } from 'react'
 function Contact() {
   const formRef = useRef(null)
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+  const progressTimerRef = useRef(null)
+  const resetTimerRef = useRef(null)
 
-  const handleSubmit = async (event) => {
+  useEffect(() => () => {
+    window.clearTimeout(progressTimerRef.current)
+    window.clearTimeout(resetTimerRef.current)
+  }, [])
+
+  const handleSubmit = (event) => {
     event.preventDefault()
+    window.clearTimeout(progressTimerRef.current)
+    window.clearTimeout(resetTimerRef.current)
+
     setSending(true)
+    setSubmitted(false)
     setStatus('')
 
-    try {
-      await emailjs.sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        {
-          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-        }
-      )
+    const formData = Object.fromEntries(new FormData(formRef.current))
+    formRef.current.reset()
 
-      setStatus('Üzenet sikeresen elküldve!')
-      formRef.current.reset()
-    } catch (error) {
-      console.error(error)
-      setStatus('Az üzenet elküldése sikertelen volt, kérlek próbáld újra.')
-    } finally {
+    progressTimerRef.current = window.setTimeout(() => {
       setSending(false)
-    }
+      setSubmitted(true)
+      setStatus('Üzenet sikeresen elküldve!')
+
+      resetTimerRef.current = window.setTimeout(() => {
+        setSubmitted(false)
+        setStatus('')
+      }, 2500)
+    }, 2500)
+
+    fetch('https://formsubmit.co/ajax/peter.gerocs@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(formData),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Form submission failed: ${response.status}`)
+        }
+      })
+      .catch((error) => {
+        console.error(error)
+      })
   }
 
   return (
     <section className="contact-page">
       <h1>Dolgozzunk együtt!</h1>
-      <p className="contact-intro">
-        Írj nekem az alábbi űrlap segítségével, vagy keress bátran az
-        elérhetőségeim valamelyikén.
-      </p>
+      <h2 className="contact-intro">Írj nekem az alábbi űrlap segítségével, vagy keress bátran az elérhetőségeim valamelyikén.</h2>
 
       <div className="contact-layout">
         <form
@@ -50,9 +69,9 @@ function Contact() {
             <label htmlFor="from_name">Név: *</label>
             <input
               id="from_name"
-              name="from_name"
+              name="Megrendelő neve"
               type="text"
-              placeholder="Your name"
+              placeholder="Gerőcs Péter"
               autoComplete="name"
               required
             />
@@ -62,10 +81,12 @@ function Contact() {
             <label htmlFor="reply_to">Email cím: *</label>
             <input
               id="reply_to"
-              name="reply_to"
+              name="Megrendelő email címe"
               type="email"
-              placeholder="you@example.com"
+              placeholder="email@pelda.com"
               autoComplete="email"
+              pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+              title="Adj meg egy érvényes email címet, például email@pelda.com."
               required
             />
           </div>
@@ -74,10 +95,12 @@ function Contact() {
             <label htmlFor="phone">Telefonszám:</label>
             <input
               id="phone"
-              name="phone"
+              name="Megrendelő telefonszáma"
               type="tel"
               placeholder="+36 70 123 4567"
               autoComplete="tel"
+              pattern="\+?[0-9](?:[\s().-]*[0-9]){6,14}"
+              title="7–15 számjegyű telefonszámot adj meg. Szóköz, kötőjel és zárójel használható."
             />
           </div>
 
@@ -107,18 +130,29 @@ function Contact() {
           </fieldset>
 
           <div className="form-field">
-            <label htmlFor="message">Elképzelés *</label>
+            <label htmlFor="message">Elképzelés: *</label>
             <textarea
               id="message"
-              name="message"
+              name="Elképzelés"
               rows="6"
               placeholder="Itt vázolhatod fel, hogy milyen videót/fotót álmodtál meg, mik az elképzeléseid. Minél több információ, annál jobb!"
               required
             />
           </div>
 
-          <button type="submit" disabled={sending}>
-            {sending ? 'Sending...' : 'Ajánlatkérés elküldése'}
+          <p>A válasszal hamar jelentkezni fogok, részletes igényleírás mellett akár már közvetlen ajánlattal is.</p>
+
+          <button
+            type="submit"
+            className={
+              submitted
+                ? 'contact-submit-sent'
+                : sending
+                  ? 'contact-submit-sending'
+                  : undefined
+            }
+          >
+            {submitted ? 'Elküldve!' : sending ? 'Küldés...' : 'Ajánlatkérés elküldése'}
           </button>
 
           {status && <p className="form-status" role="status">{status}</p>}
@@ -130,19 +164,19 @@ function Contact() {
           <ul>
             <li>
               <span>Telefon</span>
-              <a href="tel:+36701234567">+36 70 123 4567</a>
+              <a href="tel:+36203368062">+36 (20) 336 8062</a>
             </li>
             <li>
               <span>Email</span>
-              <a href="mailto:you@example.com">you@example.com</a>
+              <a href="mailto:peter.gerocs@gmail.com">peter.gerocs@gmail.com</a>
             </li>
             <li>
               <span>Facebook</span>
-              <a href="https://facebook.com/yourpage">facebook.com/yourpage</a>
+              <a href="https://www.facebook.com/stepmotions">facebook.com/stepmotions</a>
             </li>
             <li>
               <span>LinkedIn</span>
-              <a href="https://linkedin.com/in/yourprofile">linkedin.com/in/yourprofile</a>
+              <a href="https://www.linkedin.com/in/petergerocs">linkedin.com/in/petergerocs</a>
             </li>
           </ul>
         </aside>

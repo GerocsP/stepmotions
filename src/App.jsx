@@ -19,6 +19,11 @@ function App() {
 function Website() {
   const location = useLocation()
   const [showBackToTop, setShowBackToTop] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  useEffect(() => {
+    setMobileMenuOpen(false)
+  }, [location.pathname])
 
   useEffect(() => {
     const updateVisibility = () => {
@@ -45,11 +50,31 @@ function Website() {
   return (
     <div className="website">
 
-      <header className={`header ${location.pathname === '/' ? '' : 'page-header'}`}>
-        <Link to="/">Kezdőlap</Link>
-        <Link to="/about">Rólam</Link>
-        <Link to="/references">Munkáim</Link>
-        <Link to="/contact">Kapcsolat</Link>
+      <header
+        className={`header ${location.pathname === '/' ? '' : 'page-header'}${mobileMenuOpen ? ' mobile-menu-open' : ''}`}
+      >
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={mobileMenuOpen ? 'Menü bezárása' : 'Menü megnyitása'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+        <nav
+          className="header-nav"
+          id="primary-navigation"
+          aria-label="Fő navigáció"
+        >
+          <Link to="/" onClick={() => setMobileMenuOpen(false)}>Kezdőlap</Link>
+          <Link to="/about" onClick={() => setMobileMenuOpen(false)}>Rólam</Link>
+          <Link to="/references" onClick={() => setMobileMenuOpen(false)}>Munkáim</Link>
+          <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>Kapcsolat</Link>
+        </nav>
       </header>
 
       <Routes>
